@@ -4,7 +4,9 @@
 
 PlayOps takes a smart contract codebase and turns it into a playable 3D world. Instead of reading code, a security researcher walks through it as an avatar: functions become buildings, access controls become doors and guards, and value flows become roads and vaults. Vulnerabilities stop being abstract lines in a file and become things you can physically try to do.
 
-> **Status:** Proof of concept. The current prototype is a hand-built 3D city (`zerolend-28912-city.html`) that visualizes a real exploit loop. The goal is to generate worlds like it automatically from any repository.
+> **Status:** Proof of concept. The current prototype is a hand-built 3D city (`zerolend-28912-city.html`) that visualizes a protocol and replays an attack loop. PlayOps itself will generate worlds like it automatically from any repository.
+
+**Design principle:** The world is a faithful, neutral map of the contract. It does not flag, highlight or build itself around vulnerabilities. Finding them is the researcher's job, done by exploring and acting in the world.
 
 ---
 
@@ -14,15 +16,17 @@ Auditing is mostly reading: tracing calls, state changes and permissions across 
 
 A researcher loads a repository into PlayOps. PlayOps maps the entire codebase, and then builds an open world from that map. The researcher spawns into the world and investigates it hands-on.
 
-### Example: reentrancy at the bank
+### Example: what a researcher might try at the bank
 
 Say users deposit funds into a contract. In PlayOps, that contract is a **bank**, and the pooled funds are the **vault**.
 
-1. The researcher walks into the bank and starts a withdrawal.
-2. While the bank is still processing, they wedge the door open.
-3. They walk back in and withdraw again, before the bank has updated its books.
+The world only shows the bank as it is. The researcher decides what to test. For example, they might:
 
-That is a reentrancy attack: making the same call into the same function before its first execution has finished updating state. In PlayOps you don't read about it, you do it.
+1. Walk in and start a withdrawal.
+2. While the bank is still processing, wedge the door open.
+3. Walk back in and withdraw again, before the bank has updated its books.
+
+If the contract is vulnerable to reentrancy, this works, because the world runs the contract's real behavior. If it isn't, the second attempt fails. Nothing in the world hints at which. You find out by trying.
 
 ---
 
@@ -52,7 +56,6 @@ Each piece of code gets a physical counterpart. The mapping below is the working
 | External call | Road leading out of town |
 | State variable | Ledger, sign or stored goods |
 | Privileged role | Restricted district |
-| Reentrancy | Wedging the door open and walking back in |
 
 ---
 
@@ -60,11 +63,11 @@ Each piece of code gets a physical counterpart. The mapping below is the working
 
 The existing proof of concept is a three.js scene (`zerolend-28912-city.html`) that represents a protocol as a city and replays an attack loop (the "Sybil loop") step by step.
 
-Features:
+Features (the prototype only; some of these are hand-authored and are not part of the PlayOps design):
 
 - **Lenses:** Master plan, Permissions and Flow views
-- **Color coding:** cyan for reads, amber for writes, red for broken paths
-- **Patched toggle:** compare the vulnerable and fixed behavior
+- **Color coding:** cyan for reads, amber for writes, red for broken paths (prototype-only; PlayOps will not mark paths as broken)
+- **Patched toggle:** compare vulnerable and fixed behavior (prototype-only)
 - **Playback controls:** play, step and scrub through the attack timeline
 - **Cameras:** Overview, Street, Plan and Airport
 - **Scene controls:** time of day, rain and haze
@@ -80,8 +83,8 @@ Run it by opening the HTML file in a modern browser. It loads three.js from a CD
 - [ ] Graph schema covering functions, state, gates and call flow
 - [ ] Procedural world generator driven by the graph
 - [ ] Avatar movement and interaction with buildings, doors and vaults
-- [ ] State simulation, so actions in the world reflect real contract state
-- [ ] Replayable exploit scenarios, starting with reentrancy
+- [ ] State simulation that runs the contract's real semantics, so any behavior, including bugs, emerges from the contract itself
+- [ ] Researcher tools: notes, annotations, replay of the researcher's own actions
 - [ ] Support for loading arbitrary repositories
 
 ---
@@ -90,7 +93,7 @@ Run it by opening the HTML file in a modern browser. It loads three.js from a CD
 
 - **Spatial memory:** People remember places and routes better than files and line numbers.
 - **Whole-system view:** The call graph and permission boundaries are visible at a glance.
-- **Intuition for attacks:** Exploits become physical actions such as getting past a door, re-entering a building or draining a vault.
+- **Hands-on testing:** Attack ideas become physical actions such as getting past a door, re-entering a building or draining a vault, and the world's response shows whether they work.
 - **Communication:** A walkthrough is easier to show a team or a client than a stack trace.
 
 ---
