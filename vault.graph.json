@@ -1,0 +1,801 @@
+{
+  "schema_version": "0.1",
+  "source": "contracts/Vault.sol",
+  "nodes": [
+    {
+      "id": "contract:Vault",
+      "type": "contract",
+      "name": "Vault",
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 4,
+        "end": 45
+      },
+      "inherits": []
+    },
+    {
+      "id": "var:Vault.owner",
+      "type": "state_variable",
+      "name": "owner",
+      "contract": "Vault",
+      "var_type": "address",
+      "visibility": "public",
+      "constant": false,
+      "immutable": false,
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 5,
+        "end": 5
+      }
+    },
+    {
+      "id": "var:Vault.paused",
+      "type": "state_variable",
+      "name": "paused",
+      "contract": "Vault",
+      "var_type": "bool",
+      "visibility": "public",
+      "constant": false,
+      "immutable": false,
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 6,
+        "end": 6
+      }
+    },
+    {
+      "id": "var:Vault.balances",
+      "type": "state_variable",
+      "name": "balances",
+      "contract": "Vault",
+      "var_type": "mapping(address => uint256)",
+      "visibility": "public",
+      "constant": false,
+      "immutable": false,
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 7,
+        "end": 7
+      }
+    },
+    {
+      "id": "var:Vault.totalDeposits",
+      "type": "state_variable",
+      "name": "totalDeposits",
+      "contract": "Vault",
+      "var_type": "uint256",
+      "visibility": "public",
+      "constant": false,
+      "immutable": false,
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 8,
+        "end": 8
+      }
+    },
+    {
+      "id": "mod:Vault.onlyOwner",
+      "type": "modifier",
+      "name": "onlyOwner",
+      "contract": "Vault",
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 13,
+        "end": 16
+      },
+      "steps": [
+        {
+          "id": 0,
+          "kind": "ENTRYPOINT",
+          "line": 13,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "kind": "EXPRESSION",
+          "line": 14,
+          "reads": [
+            "var:Vault.owner"
+          ],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [
+            "require(bool,string)"
+          ],
+          "next": [
+            2
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "PLACEHOLDER",
+          "line": 15,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "mod:Vault.whenNotPaused",
+      "type": "modifier",
+      "name": "whenNotPaused",
+      "contract": "Vault",
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 18,
+        "end": 21
+      },
+      "steps": [
+        {
+          "id": 0,
+          "kind": "ENTRYPOINT",
+          "line": 18,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "kind": "EXPRESSION",
+          "line": 19,
+          "reads": [
+            "var:Vault.paused"
+          ],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [
+            "require(bool,string)"
+          ],
+          "next": [
+            2
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "PLACEHOLDER",
+          "line": 20,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "event:Vault.Deposited",
+      "type": "event",
+      "name": "Deposited",
+      "contract": "Vault",
+      "params": [
+        "address",
+        "uint256"
+      ]
+    },
+    {
+      "id": "event:Vault.Withdrawn",
+      "type": "event",
+      "name": "Withdrawn",
+      "contract": "Vault",
+      "params": [
+        "address",
+        "uint256"
+      ]
+    },
+    {
+      "id": "fn:Vault.constructor()",
+      "type": "function",
+      "name": "constructor",
+      "signature": "constructor()",
+      "contract": "Vault",
+      "kind": "constructor",
+      "visibility": "public",
+      "mutability": "nonpayable",
+      "params": [],
+      "returns": [],
+      "modifiers": [],
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 23,
+        "end": 25
+      },
+      "steps": [
+        {
+          "id": 0,
+          "kind": "ENTRYPOINT",
+          "line": 23,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "kind": "EXPRESSION",
+          "line": 24,
+          "reads": [],
+          "writes": [
+            "var:Vault.owner"
+          ],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": []
+        }
+      ]
+    },
+    {
+      "id": "fn:Vault.deposit()",
+      "type": "function",
+      "name": "deposit",
+      "signature": "deposit()",
+      "contract": "Vault",
+      "kind": "function",
+      "visibility": "external",
+      "mutability": "payable",
+      "params": [],
+      "returns": [],
+      "modifiers": [
+        "whenNotPaused"
+      ],
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 27,
+        "end": 31
+      },
+      "steps": [
+        {
+          "id": 0,
+          "kind": "ENTRYPOINT",
+          "line": 27,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            4
+          ]
+        },
+        {
+          "id": 1,
+          "kind": "EXPRESSION",
+          "line": 28,
+          "reads": [
+            "var:Vault.balances"
+          ],
+          "writes": [
+            "var:Vault.balances"
+          ],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            2
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "EXPRESSION",
+          "line": 29,
+          "reads": [
+            "var:Vault.totalDeposits"
+          ],
+          "writes": [
+            "var:Vault.totalDeposits"
+          ],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            3
+          ]
+        },
+        {
+          "id": 3,
+          "kind": "EXPRESSION",
+          "line": 30,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [
+            "Deposited"
+          ],
+          "sends_value": false,
+          "checks": [],
+          "next": []
+        },
+        {
+          "id": 4,
+          "kind": "EXPRESSION",
+          "line": 27,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [
+            "mod:Vault.whenNotPaused"
+          ],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fn:Vault.withdraw(uint256)",
+      "type": "function",
+      "name": "withdraw",
+      "signature": "withdraw(uint256)",
+      "contract": "Vault",
+      "kind": "function",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "params": [
+        {
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "returns": [],
+      "modifiers": [
+        "whenNotPaused"
+      ],
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 33,
+        "end": 40
+      },
+      "steps": [
+        {
+          "id": 0,
+          "kind": "ENTRYPOINT",
+          "line": 33,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            8
+          ]
+        },
+        {
+          "id": 1,
+          "kind": "EXPRESSION",
+          "line": 34,
+          "reads": [
+            "var:Vault.balances"
+          ],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [
+            "require(bool,string)"
+          ],
+          "next": [
+            2
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "EXPRESSION",
+          "line": 35,
+          "reads": [
+            "var:Vault.balances"
+          ],
+          "writes": [
+            "var:Vault.balances"
+          ],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            3
+          ]
+        },
+        {
+          "id": 3,
+          "kind": "EXPRESSION",
+          "line": 36,
+          "reads": [
+            "var:Vault.totalDeposits"
+          ],
+          "writes": [
+            "var:Vault.totalDeposits"
+          ],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            4
+          ]
+        },
+        {
+          "id": 4,
+          "kind": "VARIABLE",
+          "line": 37,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            5
+          ]
+        },
+        {
+          "id": 5,
+          "kind": "EXPRESSION",
+          "line": 37,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [
+            {
+              "kind": "low_level",
+              "target": "msg.sender",
+              "function": "call"
+            }
+          ],
+          "events": [],
+          "sends_value": true,
+          "checks": [],
+          "next": [
+            6
+          ]
+        },
+        {
+          "id": 6,
+          "kind": "EXPRESSION",
+          "line": 38,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [
+            "require(bool,string)"
+          ],
+          "next": [
+            7
+          ]
+        },
+        {
+          "id": 7,
+          "kind": "EXPRESSION",
+          "line": 39,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [
+            "Withdrawn"
+          ],
+          "sends_value": false,
+          "checks": [],
+          "next": []
+        },
+        {
+          "id": 8,
+          "kind": "EXPRESSION",
+          "line": 33,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [
+            "mod:Vault.whenNotPaused"
+          ],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fn:Vault.setPaused(bool)",
+      "type": "function",
+      "name": "setPaused",
+      "signature": "setPaused(bool)",
+      "contract": "Vault",
+      "kind": "function",
+      "visibility": "external",
+      "mutability": "nonpayable",
+      "params": [
+        {
+          "name": "p",
+          "type": "bool"
+        }
+      ],
+      "returns": [],
+      "modifiers": [
+        "onlyOwner"
+      ],
+      "location": {
+        "file": "contracts/Vault.sol",
+        "start": 42,
+        "end": 44
+      },
+      "steps": [
+        {
+          "id": 0,
+          "kind": "ENTRYPOINT",
+          "line": 42,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            2
+          ]
+        },
+        {
+          "id": 1,
+          "kind": "EXPRESSION",
+          "line": 43,
+          "reads": [],
+          "writes": [
+            "var:Vault.paused"
+          ],
+          "internal_calls": [],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": []
+        },
+        {
+          "id": 2,
+          "kind": "EXPRESSION",
+          "line": 42,
+          "reads": [],
+          "writes": [],
+          "internal_calls": [
+            "mod:Vault.onlyOwner"
+          ],
+          "external_calls": [],
+          "events": [],
+          "sends_value": false,
+          "checks": [],
+          "next": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ext:msg.sender",
+      "type": "external_target",
+      "name": "msg.sender"
+    }
+  ],
+  "edges": [
+    {
+      "from": "contract:Vault",
+      "to": "var:Vault.owner",
+      "kind": "contains"
+    },
+    {
+      "from": "contract:Vault",
+      "to": "var:Vault.paused",
+      "kind": "contains"
+    },
+    {
+      "from": "contract:Vault",
+      "to": "var:Vault.balances",
+      "kind": "contains"
+    },
+    {
+      "from": "contract:Vault",
+      "to": "var:Vault.totalDeposits",
+      "kind": "contains"
+    },
+    {
+      "from": "contract:Vault",
+      "to": "mod:Vault.onlyOwner",
+      "kind": "contains"
+    },
+    {
+      "from": "contract:Vault",
+      "to": "mod:Vault.whenNotPaused",
+      "kind": "contains"
+    },
+    {
+      "from": "contract:Vault",
+      "to": "event:Vault.Deposited",
+      "kind": "contains"
+    },
+    {
+      "from": "contract:Vault",
+      "to": "event:Vault.Withdrawn",
+      "kind": "contains"
+    },
+    {
+      "from": "contract:Vault",
+      "to": "fn:Vault.constructor()",
+      "kind": "contains"
+    },
+    {
+      "from": "fn:Vault.constructor()",
+      "to": "var:Vault.owner",
+      "kind": "writes",
+      "step": 1
+    },
+    {
+      "from": "contract:Vault",
+      "to": "fn:Vault.deposit()",
+      "kind": "contains"
+    },
+    {
+      "from": "fn:Vault.deposit()",
+      "to": "mod:Vault.whenNotPaused",
+      "kind": "guarded_by"
+    },
+    {
+      "from": "fn:Vault.deposit()",
+      "to": "var:Vault.balances",
+      "kind": "reads",
+      "step": 1
+    },
+    {
+      "from": "fn:Vault.deposit()",
+      "to": "var:Vault.balances",
+      "kind": "writes",
+      "step": 1
+    },
+    {
+      "from": "fn:Vault.deposit()",
+      "to": "var:Vault.totalDeposits",
+      "kind": "reads",
+      "step": 2
+    },
+    {
+      "from": "fn:Vault.deposit()",
+      "to": "var:Vault.totalDeposits",
+      "kind": "writes",
+      "step": 2
+    },
+    {
+      "from": "fn:Vault.deposit()",
+      "to": "event:Vault.Deposited",
+      "kind": "emits",
+      "step": 3
+    },
+    {
+      "from": "contract:Vault",
+      "to": "fn:Vault.withdraw(uint256)",
+      "kind": "contains"
+    },
+    {
+      "from": "fn:Vault.withdraw(uint256)",
+      "to": "mod:Vault.whenNotPaused",
+      "kind": "guarded_by"
+    },
+    {
+      "from": "fn:Vault.withdraw(uint256)",
+      "to": "var:Vault.balances",
+      "kind": "reads",
+      "step": 1
+    },
+    {
+      "from": "fn:Vault.withdraw(uint256)",
+      "to": "var:Vault.balances",
+      "kind": "reads",
+      "step": 2
+    },
+    {
+      "from": "fn:Vault.withdraw(uint256)",
+      "to": "var:Vault.balances",
+      "kind": "writes",
+      "step": 2
+    },
+    {
+      "from": "fn:Vault.withdraw(uint256)",
+      "to": "var:Vault.totalDeposits",
+      "kind": "reads",
+      "step": 3
+    },
+    {
+      "from": "fn:Vault.withdraw(uint256)",
+      "to": "var:Vault.totalDeposits",
+      "kind": "writes",
+      "step": 3
+    },
+    {
+      "from": "fn:Vault.withdraw(uint256)",
+      "to": "ext:msg.sender",
+      "kind": "external_call",
+      "step": 5,
+      "via": "low_level",
+      "function": "call",
+      "sends_value": true
+    },
+    {
+      "from": "fn:Vault.withdraw(uint256)",
+      "to": "event:Vault.Withdrawn",
+      "kind": "emits",
+      "step": 7
+    },
+    {
+      "from": "contract:Vault",
+      "to": "fn:Vault.setPaused(bool)",
+      "kind": "contains"
+    },
+    {
+      "from": "fn:Vault.setPaused(bool)",
+      "to": "mod:Vault.onlyOwner",
+      "kind": "guarded_by"
+    },
+    {
+      "from": "fn:Vault.setPaused(bool)",
+      "to": "var:Vault.paused",
+      "kind": "writes",
+      "step": 1
+    }
+  ]
+}
