@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://playops.dev/schema/graph.v0.2.schema.json",
+  "title": "PlayOps code graph (IR) v0.2",
+  "type": "object",
+  "required": ["schema_version", "source", "nodes", "edges"],
+  "properties": {
+    "schema_version": { "const": "0.2" },
+    "source": { "type": "string" },
+    "project": { "$ref": "#/$defs/project" },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } },
+    "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/diagnostic" } }
+  },
+  "$defs": {
+    "provenance": { "enum": ["resolved", "inferred", "unresolved", "runtime_observed"] },
+    "location": {
+      "type": "object", "required": ["file", "start", "end"],
+      "properties": { "file": { "type": "string" }, "start": { "type": "integer" }, "end": { "type": "integer" } }
+    },
+    "node": {
+      "type": "object", "required": ["id", "type", "provenance"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(contract|fn|var|mod|event|ext):.+" },
+        "type": { "enum": ["contract", "state_variable", "function", "modifier", "event", "external_target"] },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "location": { "oneOf": [{ "$ref": "#/$defs/location" }, { "type": "null" }] }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "enum": ["function", "modifier"] } } }, "then": { "required": ["contract", "steps"] } },
+        { "if": { "properties": { "type": { "const": "state_variable" } } }, "then": { "required": ["contract", "var_type"] } }
+      ]
+    },
+    "edge": {
+      "type": "object", "required": ["from", "to", "kind", "provenance"],
+      "properties": {
+        "from": { "type": "string" }, "to": { "type": "string" },
+        "kind": { "enum": ["contains", "reads", "writes", "calls", "guarded_by", "emits", "external_call"] },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "step": { "type": "integer" }
+      }
+    },
+    "diagnostic": {
+      "type": "object", "required": ["level", "code", "message"],
+      "properties": { "level": { "enum": ["warning", "error"] }, "code": { "type": "string" }, "message": { "type": "string" } }
+    },
+    "project": {
+      "type": "object", "required": ["name", "framework"],
+      "properties": {
+        "name": { "type": "string" },
+        "framework": { "enum": ["plain", "foundry", "hardhat"] },
+        "revision": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["vcs", "commit", "dirty"] }] },
+        "solc": { "type": "object", "properties": { "selected": { "type": ["string", "null"] }, "binary": { "type": ["string", "null"] } } },
+        "sources": { "type": "array", "items": { "type": "object", "required": ["path", "sha256"] } }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "name": "vault",
+  "root": ".",
+  "framework": "plain",
+  "revision": null,
+  "solc": {
+    "requested": null,
+    "pragmas": [
+      "^0.8.20"
+    ],
+    "selected": "0.8.20"
+  },
+  "sources": [
+    {
+      "path": "Vault.sol",
+      "sha256": "614aa1dddea72441df9b6928b8cd187f3ff8a74af7f2a2814682c97369f05e64",
+      "pragma": "^0.8.20",
+      "imports": [],
+      "external_imports": []
+    }
+  ],
+  "entrypoints": [
+    "Vault.sol"
+  ],
+  "remappings": [],
+  "diagnostics": []
+}

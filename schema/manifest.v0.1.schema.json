@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://playops.dev/schema/manifest.v0.1.schema.json",
+  "title": "PlayOps project manifest v0.1",
+  "type": "object",
+  "required": ["schema_version", "name", "root", "framework", "solc", "sources", "entrypoints", "diagnostics"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "name": { "type": "string" },
+    "root": { "type": "string" },
+    "framework": { "enum": ["plain", "foundry", "hardhat"] },
+    "revision": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["vcs", "commit", "dirty"] }] },
+    "solc": { "type": "object", "required": ["pragmas", "selected"], "properties": { "requested": { "type": ["string", "null"] }, "pragmas": { "type": "array", "items": { "type": "string" } }, "selected": { "type": ["string", "null"] } } },
+    "sources": { "type": "array", "items": { "type": "object", "required": ["path", "sha256", "imports"], "properties": { "path": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "pragma": { "type": ["string", "null"] }, "imports": { "type": "array", "items": { "type": "string" } }, "external_imports": { "type": "array", "items": { "type": "string" } } } } },
+    "entrypoints": { "type": "array", "items": { "type": "string" } },
+    "remappings": { "type": "array", "items": { "type": "string" } },
+    "diagnostics": { "type": "array", "items": { "type": "object", "required": ["level", "code", "message"] } }
+  }
+}

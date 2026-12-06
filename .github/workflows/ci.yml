@@ -1,0 +1,13 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install solc-select && solc-select install 0.8.20 && solc-select use 0.8.20
+      - run: make install
+      - run: make test
+      - run: make check

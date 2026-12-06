@@ -1,0 +1,3874 @@
+{
+  "schema_version": "0.2",
+  "graph_schema_version": "0.2",
+  "source": "protocol",
+  "config": {
+    "street_w": 6.0,
+    "spine_w": 8.0,
+    "lot_gap": 4.0,
+    "row_gap": 2.0,
+    "band_gap": 10.0,
+    "district_pad": 8.0,
+    "district_gap": 30.0,
+    "avenue_w": 14.0,
+    "avenue_margin": 6.0,
+    "trunk_w": 14.0,
+    "function_min": 10.0,
+    "function_max": 26.0,
+    "state_size": 8.0,
+    "modifier_size": 10.0,
+    "event_size": 6.0,
+    "outpost_size": 10.0,
+    "floor_height": 3.5,
+    "max_floors": 6,
+    "district_aspect": 1.6,
+    "world_aspect": 1.3,
+    "min_district_width": 60.0,
+    "sweeps": 4
+  },
+  "bounds": {
+    "x": -14.0,
+    "z": -14.0,
+    "w": 255.0,
+    "d": 298.5
+  },
+  "districts": [
+    {
+      "id": "dist:contract:Governance",
+      "graph_id": "contract:Governance",
+      "name": "Governance",
+      "archetype": "office",
+      "rect": {
+        "x": 0.0,
+        "z": 0.0,
+        "w": 93.0,
+        "d": 105.5
+      },
+      "spine": {
+        "x": 0.0,
+        "z": 0.0,
+        "w": 8.0,
+        "d": 105.5
+      },
+      "gate": {
+        "x": 4.0,
+        "z": 0.0
+      },
+      "streets": [
+        {
+          "id": "dist:contract:Governance/street/0",
+          "rect": {
+            "x": 0.0,
+            "z": 0.0,
+            "w": 93.0,
+            "d": 6.0
+          },
+          "cz": 3.0
+        },
+        {
+          "id": "dist:contract:Governance/street/1",
+          "rect": {
+            "x": 0.0,
+            "z": 32.5,
+            "w": 93.0,
+            "d": 6.0
+          },
+          "cz": 35.5
+        },
+        {
+          "id": "dist:contract:Governance/street/2",
+          "rect": {
+            "x": 0.0,
+            "z": 56.5,
+            "w": 93.0,
+            "d": 6.0
+          },
+          "cz": 59.5
+        },
+        {
+          "id": "dist:contract:Governance/street/3",
+          "rect": {
+            "x": 0.0,
+            "z": 85.5,
+            "w": 93.0,
+            "d": 6.0
+          },
+          "cz": 88.5
+        }
+      ],
+      "row": 0,
+      "attrs": {
+        "functions": 4,
+        "inherits": []
+      }
+    },
+    {
+      "id": "dist:contract:Staking",
+      "graph_id": "contract:Staking",
+      "name": "Staking",
+      "archetype": "office",
+      "rect": {
+        "x": 123.0,
+        "z": 0.0,
+        "w": 118.0,
+        "d": 133.0
+      },
+      "spine": {
+        "x": 123.0,
+        "z": 0.0,
+        "w": 8.0,
+        "d": 133.0
+      },
+      "gate": {
+        "x": 127.0,
+        "z": 0.0
+      },
+      "streets": [
+        {
+          "id": "dist:contract:Staking/street/0",
+          "rect": {
+            "x": 123.0,
+            "z": 0.0,
+            "w": 118.0,
+            "d": 6.0
+          },
+          "cz": 3.0
+        },
+        {
+          "id": "dist:contract:Staking/street/1",
+          "rect": {
+            "x": 123.0,
+            "z": 31.5,
+            "w": 118.0,
+            "d": 6.0
+          },
+          "cz": 34.5
+        },
+        {
+          "id": "dist:contract:Staking/street/2",
+          "rect": {
+            "x": 123.0,
+            "z": 57.5,
+            "w": 118.0,
+            "d": 6.0
+          },
+          "cz": 60.5
+        },
+        {
+          "id": "dist:contract:Staking/street/3",
+          "rect": {
+            "x": 123.0,
+            "z": 81.5,
+            "w": 118.0,
+            "d": 6.0
+          },
+          "cz": 84.5
+        },
+        {
+          "id": "dist:contract:Staking/street/4",
+          "rect": {
+            "x": 123.0,
+            "z": 113.0,
+            "w": 118.0,
+            "d": 6.0
+          },
+          "cz": 116.0
+        }
+      ],
+      "row": 0,
+      "attrs": {
+        "functions": 7,
+        "inherits": []
+      }
+    },
+    {
+      "id": "dist:contract:Token",
+      "graph_id": "contract:Token",
+      "name": "Token",
+      "archetype": "office",
+      "rect": {
+        "x": 0.0,
+        "z": 153.0,
+        "w": 111.0,
+        "d": 131.5
+      },
+      "spine": {
+        "x": 0.0,
+        "z": 153.0,
+        "w": 8.0,
+        "d": 131.5
+      },
+      "gate": {
+        "x": 4.0,
+        "z": 153.0
+      },
+      "streets": [
+        {
+          "id": "dist:contract:Token/street/0",
+          "rect": {
+            "x": 0.0,
+            "z": 153.0,
+            "w": 111.0,
+            "d": 6.0
+          },
+          "cz": 156.0
+        },
+        {
+          "id": "dist:contract:Token/street/1",
+          "rect": {
+            "x": 0.0,
+            "z": 184.0,
+            "w": 111.0,
+            "d": 6.0
+          },
+          "cz": 187.0
+        },
+        {
+          "id": "dist:contract:Token/street/2",
+          "rect": {
+            "x": 0.0,
+            "z": 210.0,
+            "w": 111.0,
+            "d": 6.0
+          },
+          "cz": 213.0
+        },
+        {
+          "id": "dist:contract:Token/street/3",
+          "rect": {
+            "x": 0.0,
+            "z": 234.0,
+            "w": 111.0,
+            "d": 6.0
+          },
+          "cz": 237.0
+        },
+        {
+          "id": "dist:contract:Token/street/4",
+          "rect": {
+            "x": 0.0,
+            "z": 264.5,
+            "w": 111.0,
+            "d": 6.0
+          },
+          "cz": 267.5
+        }
+      ],
+      "row": 1,
+      "attrs": {
+        "functions": 6,
+        "inherits": [
+          "IToken"
+        ]
+      }
+    }
+  ],
+  "avenues": [
+    {
+      "x": -14.0,
+      "z": -14.0,
+      "w": 255.0,
+      "d": 14.0
+    },
+    {
+      "x": -14.0,
+      "z": 139.0,
+      "w": 255.0,
+      "d": 14.0
+    }
+  ],
+  "trunk": {
+    "x": -14.0,
+    "z": -14.0,
+    "w": 14.0,
+    "d": 298.5
+  },
+  "buildings": [
+    {
+      "id": "bld:fn:Governance.propose(string)",
+      "graph_id": "fn:Governance.propose(string)",
+      "district": "dist:contract:Governance",
+      "archetype": "storefront",
+      "rect": {
+        "x": 12.0,
+        "z": 6.0,
+        "w": 15.0,
+        "d": 15.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 19.5,
+        "z": 6.0,
+        "street": "dist:contract:Governance/street/0",
+        "gates": []
+      },
+      "label": "propose(string)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 6,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Governance.sol",
+        "start": 17,
+        "end": 22
+      }
+    },
+    {
+      "id": "bld:fn:Governance.execute(uint256)",
+      "graph_id": "fn:Governance.execute(uint256)",
+      "district": "dist:contract:Governance",
+      "archetype": "storefront",
+      "rect": {
+        "x": 31.0,
+        "z": 6.0,
+        "w": 14.0,
+        "d": 14.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 38.0,
+        "z": 6.0,
+        "street": "dist:contract:Governance/street/0",
+        "gates": []
+      },
+      "label": "execute(uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 4,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Governance.sol",
+        "start": 34,
+        "end": 38
+      }
+    },
+    {
+      "id": "bld:fn:Governance.vote(uint256,bool)",
+      "graph_id": "fn:Governance.vote(uint256,bool)",
+      "district": "dist:contract:Governance",
+      "archetype": "storefront",
+      "rect": {
+        "x": 49.0,
+        "z": 6.0,
+        "w": 16.5,
+        "d": 16.5
+      },
+      "height": 7.0,
+      "facing": "south",
+      "door": {
+        "x": 57.25,
+        "z": 6.0,
+        "street": "dist:contract:Governance/street/0",
+        "gates": []
+      },
+      "label": "vote(uint256,bool)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 11,
+        "branches": 1,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Governance.sol",
+        "start": 24,
+        "end": 32
+      }
+    },
+    {
+      "id": "bld:var:Governance.staking",
+      "graph_id": "var:Governance.staking",
+      "district": "dist:contract:Governance",
+      "archetype": "signpost",
+      "rect": {
+        "x": 12.0,
+        "z": 38.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 16.0,
+        "z": 38.5,
+        "street": "dist:contract:Governance/street/1",
+        "gates": []
+      },
+      "label": "staking",
+      "attrs": {
+        "var_type": "Staking",
+        "visibility": "public",
+        "constant": false,
+        "immutable": true
+      },
+      "location": {
+        "file": "Governance.sol",
+        "start": 8,
+        "end": 8
+      }
+    },
+    {
+      "id": "bld:var:Governance.proposals",
+      "graph_id": "var:Governance.proposals",
+      "district": "dist:contract:Governance",
+      "archetype": "ledger",
+      "rect": {
+        "x": 24.0,
+        "z": 38.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 28.0,
+        "z": 38.5,
+        "street": "dist:contract:Governance/street/1",
+        "gates": []
+      },
+      "label": "proposals",
+      "attrs": {
+        "var_type": "Governance.Proposal[]",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Governance.sol",
+        "start": 9,
+        "end": 9
+      }
+    },
+    {
+      "id": "bld:var:Governance.voted",
+      "graph_id": "var:Governance.voted",
+      "district": "dist:contract:Governance",
+      "archetype": "ledger",
+      "rect": {
+        "x": 36.0,
+        "z": 38.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 40.0,
+        "z": 38.5,
+        "street": "dist:contract:Governance/street/1",
+        "gates": []
+      },
+      "label": "voted",
+      "attrs": {
+        "var_type": "mapping(uint256 => mapping(address => bool))",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Governance.sol",
+        "start": 10,
+        "end": 10
+      }
+    },
+    {
+      "id": "bld:fn:Governance.constructor(Staking)",
+      "graph_id": "fn:Governance.constructor(Staking)",
+      "district": "dist:contract:Governance",
+      "archetype": "foundry",
+      "rect": {
+        "x": 12.0,
+        "z": 62.5,
+        "w": 13.0,
+        "d": 13.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 18.5,
+        "z": 62.5,
+        "street": "dist:contract:Governance/street/2",
+        "gates": []
+      },
+      "label": "constructor(Staking)",
+      "attrs": {
+        "kind": "constructor",
+        "visibility": "public",
+        "mutability": "nonpayable",
+        "steps": 2,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Governance.sol",
+        "start": 15,
+        "end": 15
+      }
+    },
+    {
+      "id": "bld:event:Governance.Proposed",
+      "graph_id": "event:Governance.Proposed",
+      "district": "dist:contract:Governance",
+      "archetype": "bulletin_board",
+      "rect": {
+        "x": 12.0,
+        "z": 91.5,
+        "w": 6.0,
+        "d": 6.0
+      },
+      "height": 2.1,
+      "facing": "south",
+      "door": {
+        "x": 15.0,
+        "z": 91.5,
+        "street": "dist:contract:Governance/street/3",
+        "gates": []
+      },
+      "label": "Proposed",
+      "attrs": {},
+      "location": null
+    },
+    {
+      "id": "bld:event:Governance.Voted",
+      "graph_id": "event:Governance.Voted",
+      "district": "dist:contract:Governance",
+      "archetype": "bulletin_board",
+      "rect": {
+        "x": 22.0,
+        "z": 91.5,
+        "w": 6.0,
+        "d": 6.0
+      },
+      "height": 2.1,
+      "facing": "south",
+      "door": {
+        "x": 25.0,
+        "z": 91.5,
+        "street": "dist:contract:Governance/street/3",
+        "gates": []
+      },
+      "label": "Voted",
+      "attrs": {},
+      "location": null
+    },
+    {
+      "id": "bld:fn:Staking.stake(uint256)",
+      "graph_id": "fn:Staking.stake(uint256)",
+      "district": "dist:contract:Staking",
+      "archetype": "storefront",
+      "rect": {
+        "x": 135.0,
+        "z": 6.0,
+        "w": 15.0,
+        "d": 15.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 142.5,
+        "z": 6.0,
+        "street": "dist:contract:Staking/street/0",
+        "gates": []
+      },
+      "label": "stake(uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 6,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 22,
+        "end": 28
+      }
+    },
+    {
+      "id": "bld:fn:Staking.withdraw(uint256)",
+      "graph_id": "fn:Staking.withdraw(uint256)",
+      "district": "dist:contract:Staking",
+      "archetype": "storefront",
+      "rect": {
+        "x": 154.0,
+        "z": 6.0,
+        "w": 15.5,
+        "d": 15.5
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 161.75,
+        "z": 6.0,
+        "street": "dist:contract:Staking/street/0",
+        "gates": []
+      },
+      "label": "withdraw(uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 7,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 30,
+        "end": 37
+      }
+    },
+    {
+      "id": "bld:fn:Staking.setRate(uint256)",
+      "graph_id": "fn:Staking.setRate(uint256)",
+      "district": "dist:contract:Staking",
+      "archetype": "storefront",
+      "rect": {
+        "x": 173.5,
+        "z": 6.0,
+        "w": 13.5,
+        "d": 13.5
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 180.25,
+        "z": 6.0,
+        "street": "dist:contract:Staking/street/0",
+        "gates": [
+          "mod:Staking.onlyOwner"
+        ]
+      },
+      "label": "setRate(uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 3,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 47,
+        "end": 47
+      }
+    },
+    {
+      "id": "bld:fn:Staking.pending(address)",
+      "graph_id": "fn:Staking.pending(address)",
+      "district": "dist:contract:Staking",
+      "archetype": "kiosk",
+      "rect": {
+        "x": 191.0,
+        "z": 6.0,
+        "w": 13.0,
+        "d": 13.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 197.5,
+        "z": 6.0,
+        "street": "dist:contract:Staking/street/0",
+        "gates": []
+      },
+      "label": "pending(address)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "public",
+        "mutability": "view",
+        "steps": 2,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 43,
+        "end": 45
+      }
+    },
+    {
+      "id": "bld:fn:Staking.claim()",
+      "graph_id": "fn:Staking.claim()",
+      "district": "dist:contract:Staking",
+      "archetype": "storefront",
+      "rect": {
+        "x": 208.0,
+        "z": 6.0,
+        "w": 13.0,
+        "d": 13.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 214.5,
+        "z": 6.0,
+        "street": "dist:contract:Staking/street/0",
+        "gates": []
+      },
+      "label": "claim()",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 2,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 39,
+        "end": 41
+      }
+    },
+    {
+      "id": "bld:mod:Staking.onlyOwner",
+      "graph_id": "mod:Staking.onlyOwner",
+      "district": "dist:contract:Staking",
+      "archetype": "gatehouse",
+      "rect": {
+        "x": 135.0,
+        "z": 37.5,
+        "w": 10.0,
+        "d": 10.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 140.0,
+        "z": 37.5,
+        "street": "dist:contract:Staking/street/1",
+        "gates": []
+      },
+      "label": "onlyOwner",
+      "attrs": {
+        "steps": 3,
+        "branches": 0
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 18,
+        "end": 18
+      }
+    },
+    {
+      "id": "bld:var:Staking.owner",
+      "graph_id": "var:Staking.owner",
+      "district": "dist:contract:Staking",
+      "archetype": "safe",
+      "rect": {
+        "x": 135.0,
+        "z": 63.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 139.0,
+        "z": 63.5,
+        "street": "dist:contract:Staking/street/2",
+        "gates": []
+      },
+      "label": "owner",
+      "attrs": {
+        "var_type": "address",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 8,
+        "end": 8
+      }
+    },
+    {
+      "id": "bld:var:Staking.totalStaked",
+      "graph_id": "var:Staking.totalStaked",
+      "district": "dist:contract:Staking",
+      "archetype": "safe",
+      "rect": {
+        "x": 147.0,
+        "z": 63.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 151.0,
+        "z": 63.5,
+        "street": "dist:contract:Staking/street/2",
+        "gates": []
+      },
+      "label": "totalStaked",
+      "attrs": {
+        "var_type": "uint256",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 10,
+        "end": 10
+      }
+    },
+    {
+      "id": "bld:var:Staking.token",
+      "graph_id": "var:Staking.token",
+      "district": "dist:contract:Staking",
+      "archetype": "signpost",
+      "rect": {
+        "x": 159.0,
+        "z": 63.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 163.0,
+        "z": 63.5,
+        "street": "dist:contract:Staking/street/2",
+        "gates": []
+      },
+      "label": "token",
+      "attrs": {
+        "var_type": "IToken",
+        "visibility": "public",
+        "constant": false,
+        "immutable": true
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 7,
+        "end": 7
+      }
+    },
+    {
+      "id": "bld:var:Staking.staked",
+      "graph_id": "var:Staking.staked",
+      "district": "dist:contract:Staking",
+      "archetype": "ledger",
+      "rect": {
+        "x": 171.0,
+        "z": 63.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 175.0,
+        "z": 63.5,
+        "street": "dist:contract:Staking/street/2",
+        "gates": []
+      },
+      "label": "staked",
+      "attrs": {
+        "var_type": "mapping(address => uint256)",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 11,
+        "end": 11
+      }
+    },
+    {
+      "id": "bld:var:Staking.rewardRate",
+      "graph_id": "var:Staking.rewardRate",
+      "district": "dist:contract:Staking",
+      "archetype": "safe",
+      "rect": {
+        "x": 183.0,
+        "z": 63.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 187.0,
+        "z": 63.5,
+        "street": "dist:contract:Staking/street/2",
+        "gates": []
+      },
+      "label": "rewardRate",
+      "attrs": {
+        "var_type": "uint256",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 9,
+        "end": 9
+      }
+    },
+    {
+      "id": "bld:var:Staking.lastClaim",
+      "graph_id": "var:Staking.lastClaim",
+      "district": "dist:contract:Staking",
+      "archetype": "ledger",
+      "rect": {
+        "x": 195.0,
+        "z": 63.5,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 199.0,
+        "z": 63.5,
+        "street": "dist:contract:Staking/street/2",
+        "gates": []
+      },
+      "label": "lastClaim",
+      "attrs": {
+        "var_type": "mapping(address => uint256)",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 12,
+        "end": 12
+      }
+    },
+    {
+      "id": "bld:fn:Staking.constructor(IToken,uint256)",
+      "graph_id": "fn:Staking.constructor(IToken,uint256)",
+      "district": "dist:contract:Staking",
+      "archetype": "foundry",
+      "rect": {
+        "x": 135.0,
+        "z": 87.5,
+        "w": 14.0,
+        "d": 14.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 142.0,
+        "z": 87.5,
+        "street": "dist:contract:Staking/street/3",
+        "gates": []
+      },
+      "label": "constructor(IToken,uint256)",
+      "attrs": {
+        "kind": "constructor",
+        "visibility": "public",
+        "mutability": "nonpayable",
+        "steps": 4,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 20,
+        "end": 20
+      }
+    },
+    {
+      "id": "bld:fn:Staking._settle(address)",
+      "graph_id": "fn:Staking._settle(address)",
+      "district": "dist:contract:Staking",
+      "archetype": "back_office",
+      "rect": {
+        "x": 153.0,
+        "z": 87.5,
+        "w": 15.5,
+        "d": 15.5
+      },
+      "height": 7.0,
+      "facing": "south",
+      "door": {
+        "x": 160.75,
+        "z": 87.5,
+        "street": "dist:contract:Staking/street/3",
+        "gates": []
+      },
+      "label": "_settle(address)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "internal",
+        "mutability": "nonpayable",
+        "steps": 7,
+        "branches": 1,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Staking.sol",
+        "start": 49,
+        "end": 53
+      }
+    },
+    {
+      "id": "bld:event:Staking.Staked",
+      "graph_id": "event:Staking.Staked",
+      "district": "dist:contract:Staking",
+      "archetype": "bulletin_board",
+      "rect": {
+        "x": 135.0,
+        "z": 119.0,
+        "w": 6.0,
+        "d": 6.0
+      },
+      "height": 2.1,
+      "facing": "south",
+      "door": {
+        "x": 138.0,
+        "z": 119.0,
+        "street": "dist:contract:Staking/street/4",
+        "gates": []
+      },
+      "label": "Staked",
+      "attrs": {},
+      "location": null
+    },
+    {
+      "id": "bld:event:Staking.Withdrawn",
+      "graph_id": "event:Staking.Withdrawn",
+      "district": "dist:contract:Staking",
+      "archetype": "bulletin_board",
+      "rect": {
+        "x": 145.0,
+        "z": 119.0,
+        "w": 6.0,
+        "d": 6.0
+      },
+      "height": 2.1,
+      "facing": "south",
+      "door": {
+        "x": 148.0,
+        "z": 119.0,
+        "street": "dist:contract:Staking/street/4",
+        "gates": []
+      },
+      "label": "Withdrawn",
+      "attrs": {},
+      "location": null
+    },
+    {
+      "id": "bld:event:Staking.Claimed",
+      "graph_id": "event:Staking.Claimed",
+      "district": "dist:contract:Staking",
+      "archetype": "bulletin_board",
+      "rect": {
+        "x": 155.0,
+        "z": 119.0,
+        "w": 6.0,
+        "d": 6.0
+      },
+      "height": 2.1,
+      "facing": "south",
+      "door": {
+        "x": 158.0,
+        "z": 119.0,
+        "street": "dist:contract:Staking/street/4",
+        "gates": []
+      },
+      "label": "Claimed",
+      "attrs": {},
+      "location": null
+    },
+    {
+      "id": "bld:fn:Token.approve(address,uint256)",
+      "graph_id": "fn:Token.approve(address,uint256)",
+      "district": "dist:contract:Token",
+      "archetype": "storefront",
+      "rect": {
+        "x": 12.0,
+        "z": 159.0,
+        "w": 14.0,
+        "d": 14.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 19.0,
+        "z": 159.0,
+        "street": "dist:contract:Token/street/0",
+        "gates": []
+      },
+      "label": "approve(address,uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 4,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 26,
+        "end": 30
+      }
+    },
+    {
+      "id": "bld:fn:Token.transferFrom(address,address,uint256)",
+      "graph_id": "fn:Token.transferFrom(address,address,uint256)",
+      "district": "dist:contract:Token",
+      "archetype": "storefront",
+      "rect": {
+        "x": 30.0,
+        "z": 159.0,
+        "w": 15.0,
+        "d": 15.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 37.5,
+        "z": 159.0,
+        "street": "dist:contract:Token/street/0",
+        "gates": []
+      },
+      "label": "transferFrom(address,address,uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 6,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 32,
+        "end": 38
+      }
+    },
+    {
+      "id": "bld:fn:Token.mint(address,uint256)",
+      "graph_id": "fn:Token.mint(address,uint256)",
+      "district": "dist:contract:Token",
+      "archetype": "storefront",
+      "rect": {
+        "x": 49.0,
+        "z": 159.0,
+        "w": 14.5,
+        "d": 14.5
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 56.25,
+        "z": 159.0,
+        "street": "dist:contract:Token/street/0",
+        "gates": [
+          "mod:Token.onlyOwner"
+        ]
+      },
+      "label": "mint(address,uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 5,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 40,
+        "end": 44
+      }
+    },
+    {
+      "id": "bld:fn:Token.transfer(address,uint256)",
+      "graph_id": "fn:Token.transfer(address,uint256)",
+      "district": "dist:contract:Token",
+      "archetype": "storefront",
+      "rect": {
+        "x": 67.5,
+        "z": 159.0,
+        "w": 13.5,
+        "d": 13.5
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 74.25,
+        "z": 159.0,
+        "street": "dist:contract:Token/street/0",
+        "gates": []
+      },
+      "label": "transfer(address,uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "external",
+        "mutability": "nonpayable",
+        "steps": 3,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 21,
+        "end": 24
+      }
+    },
+    {
+      "id": "bld:mod:Token.onlyOwner",
+      "graph_id": "mod:Token.onlyOwner",
+      "district": "dist:contract:Token",
+      "archetype": "gatehouse",
+      "rect": {
+        "x": 12.0,
+        "z": 190.0,
+        "w": 10.0,
+        "d": 10.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 17.0,
+        "z": 190.0,
+        "street": "dist:contract:Token/street/1",
+        "gates": []
+      },
+      "label": "onlyOwner",
+      "attrs": {
+        "steps": 3,
+        "branches": 0
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 17,
+        "end": 17
+      }
+    },
+    {
+      "id": "bld:var:Token.name",
+      "graph_id": "var:Token.name",
+      "district": "dist:contract:Token",
+      "archetype": "signpost",
+      "rect": {
+        "x": 12.0,
+        "z": 216.0,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 16.0,
+        "z": 216.0,
+        "street": "dist:contract:Token/street/2",
+        "gates": []
+      },
+      "label": "name",
+      "attrs": {
+        "var_type": "string",
+        "visibility": "public",
+        "constant": true,
+        "immutable": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 7,
+        "end": 7
+      }
+    },
+    {
+      "id": "bld:var:Token.owner",
+      "graph_id": "var:Token.owner",
+      "district": "dist:contract:Token",
+      "archetype": "safe",
+      "rect": {
+        "x": 24.0,
+        "z": 216.0,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 28.0,
+        "z": 216.0,
+        "street": "dist:contract:Token/street/2",
+        "gates": []
+      },
+      "label": "owner",
+      "attrs": {
+        "var_type": "address",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 9,
+        "end": 9
+      }
+    },
+    {
+      "id": "bld:var:Token.allowance",
+      "graph_id": "var:Token.allowance",
+      "district": "dist:contract:Token",
+      "archetype": "ledger",
+      "rect": {
+        "x": 36.0,
+        "z": 216.0,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 40.0,
+        "z": 216.0,
+        "street": "dist:contract:Token/street/2",
+        "gates": []
+      },
+      "label": "allowance",
+      "attrs": {
+        "var_type": "mapping(address => mapping(address => uint256))",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 12,
+        "end": 12
+      }
+    },
+    {
+      "id": "bld:var:Token.decimals",
+      "graph_id": "var:Token.decimals",
+      "district": "dist:contract:Token",
+      "archetype": "signpost",
+      "rect": {
+        "x": 48.0,
+        "z": 216.0,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 52.0,
+        "z": 216.0,
+        "street": "dist:contract:Token/street/2",
+        "gates": []
+      },
+      "label": "decimals",
+      "attrs": {
+        "var_type": "uint8",
+        "visibility": "public",
+        "constant": true,
+        "immutable": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 8,
+        "end": 8
+      }
+    },
+    {
+      "id": "bld:var:Token.totalSupply",
+      "graph_id": "var:Token.totalSupply",
+      "district": "dist:contract:Token",
+      "archetype": "safe",
+      "rect": {
+        "x": 60.0,
+        "z": 216.0,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 64.0,
+        "z": 216.0,
+        "street": "dist:contract:Token/street/2",
+        "gates": []
+      },
+      "label": "totalSupply",
+      "attrs": {
+        "var_type": "uint256",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 10,
+        "end": 10
+      }
+    },
+    {
+      "id": "bld:var:Token.balanceOf",
+      "graph_id": "var:Token.balanceOf",
+      "district": "dist:contract:Token",
+      "archetype": "ledger",
+      "rect": {
+        "x": 72.0,
+        "z": 216.0,
+        "w": 8.0,
+        "d": 8.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 76.0,
+        "z": 216.0,
+        "street": "dist:contract:Token/street/2",
+        "gates": []
+      },
+      "label": "balanceOf",
+      "attrs": {
+        "var_type": "mapping(address => uint256)",
+        "visibility": "public",
+        "constant": false,
+        "immutable": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 11,
+        "end": 11
+      }
+    },
+    {
+      "id": "bld:fn:Token.constructor()",
+      "graph_id": "fn:Token.constructor()",
+      "district": "dist:contract:Token",
+      "archetype": "foundry",
+      "rect": {
+        "x": 12.0,
+        "z": 240.0,
+        "w": 13.0,
+        "d": 13.0
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 18.5,
+        "z": 240.0,
+        "street": "dist:contract:Token/street/3",
+        "gates": []
+      },
+      "label": "constructor()",
+      "attrs": {
+        "kind": "constructor",
+        "visibility": "public",
+        "mutability": "nonpayable",
+        "steps": 2,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 19,
+        "end": 19
+      }
+    },
+    {
+      "id": "bld:fn:Token._move(address,address,uint256)",
+      "graph_id": "fn:Token._move(address,address,uint256)",
+      "district": "dist:contract:Token",
+      "archetype": "back_office",
+      "rect": {
+        "x": 29.0,
+        "z": 240.0,
+        "w": 14.5,
+        "d": 14.5
+      },
+      "height": 3.5,
+      "facing": "south",
+      "door": {
+        "x": 36.25,
+        "z": 240.0,
+        "street": "dist:contract:Token/street/3",
+        "gates": []
+      },
+      "label": "_move(address,address,uint256)",
+      "attrs": {
+        "kind": "function",
+        "visibility": "internal",
+        "mutability": "nonpayable",
+        "steps": 5,
+        "branches": 0,
+        "receives_value": false,
+        "sends_value": false
+      },
+      "location": {
+        "file": "Token.sol",
+        "start": 46,
+        "end": 51
+      }
+    },
+    {
+      "id": "bld:event:Token.Approval",
+      "graph_id": "event:Token.Approval",
+      "district": "dist:contract:Token",
+      "archetype": "bulletin_board",
+      "rect": {
+        "x": 12.0,
+        "z": 270.5,
+        "w": 6.0,
+        "d": 6.0
+      },
+      "height": 2.1,
+      "facing": "south",
+      "door": {
+        "x": 15.0,
+        "z": 270.5,
+        "street": "dist:contract:Token/street/4",
+        "gates": []
+      },
+      "label": "Approval",
+      "attrs": {},
+      "location": null
+    },
+    {
+      "id": "bld:event:Token.Transfer",
+      "graph_id": "event:Token.Transfer",
+      "district": "dist:contract:Token",
+      "archetype": "bulletin_board",
+      "rect": {
+        "x": 22.0,
+        "z": 270.5,
+        "w": 6.0,
+        "d": 6.0
+      },
+      "height": 2.1,
+      "facing": "south",
+      "door": {
+        "x": 25.0,
+        "z": 270.5,
+        "street": "dist:contract:Token/street/4",
+        "gates": []
+      },
+      "label": "Transfer",
+      "attrs": {},
+      "location": null
+    }
+  ],
+  "links": [
+    {
+      "id": "link:calls:fn:Staking._settle(address)>fn:Staking.pending(address)",
+      "kind": "calls",
+      "from": "bld:fn:Staking._settle(address)",
+      "to": "bld:fn:Staking.pending(address)",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          160.75,
+          87.5
+        ],
+        [
+          160.75,
+          84.5
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          197.5,
+          3.0
+        ],
+        [
+          197.5,
+          6.0
+        ]
+      ]
+    },
+    {
+      "id": "link:calls:fn:Staking.claim()>fn:Staking._settle(address)",
+      "kind": "calls",
+      "from": "bld:fn:Staking.claim()",
+      "to": "bld:fn:Staking._settle(address)",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          214.5,
+          6.0
+        ],
+        [
+          214.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          160.75,
+          84.5
+        ],
+        [
+          160.75,
+          87.5
+        ]
+      ]
+    },
+    {
+      "id": "link:calls:fn:Staking.stake(uint256)>fn:Staking._settle(address)",
+      "kind": "calls",
+      "from": "bld:fn:Staking.stake(uint256)",
+      "to": "bld:fn:Staking._settle(address)",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.5,
+          6.0
+        ],
+        [
+          142.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          160.75,
+          84.5
+        ],
+        [
+          160.75,
+          87.5
+        ]
+      ]
+    },
+    {
+      "id": "link:calls:fn:Staking.withdraw(uint256)>fn:Staking._settle(address)",
+      "kind": "calls",
+      "from": "bld:fn:Staking.withdraw(uint256)",
+      "to": "bld:fn:Staking._settle(address)",
+      "provenance": "resolved",
+      "steps": [
+        2
+      ],
+      "attrs": {},
+      "path": [
+        [
+          161.75,
+          6.0
+        ],
+        [
+          161.75,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          160.75,
+          84.5
+        ],
+        [
+          160.75,
+          87.5
+        ]
+      ]
+    },
+    {
+      "id": "link:calls:fn:Token.transfer(address,uint256)>fn:Token._move(address,address,uint256)",
+      "kind": "calls",
+      "from": "bld:fn:Token.transfer(address,uint256)",
+      "to": "bld:fn:Token._move(address,address,uint256)",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          74.25,
+          159.0
+        ],
+        [
+          74.25,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          237.0
+        ],
+        [
+          36.25,
+          237.0
+        ],
+        [
+          36.25,
+          240.0
+        ]
+      ]
+    },
+    {
+      "id": "link:calls:fn:Token.transferFrom(address,address,uint256)>fn:Token._move(address,address,uint256)",
+      "kind": "calls",
+      "from": "bld:fn:Token.transferFrom(address,address,uint256)",
+      "to": "bld:fn:Token._move(address,address,uint256)",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          37.5,
+          159.0
+        ],
+        [
+          37.5,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          237.0
+        ],
+        [
+          36.25,
+          237.0
+        ],
+        [
+          36.25,
+          240.0
+        ]
+      ]
+    },
+    {
+      "id": "link:emits:fn:Governance.propose(string)>event:Governance.Proposed",
+      "kind": "emits",
+      "from": "bld:fn:Governance.propose(string)",
+      "to": "bld:event:Governance.Proposed",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          19.5,
+          6.0
+        ],
+        [
+          19.5,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          88.5
+        ],
+        [
+          15.0,
+          88.5
+        ],
+        [
+          15.0,
+          91.5
+        ]
+      ]
+    },
+    {
+      "id": "link:emits:fn:Governance.vote(uint256,bool)>event:Governance.Voted",
+      "kind": "emits",
+      "from": "bld:fn:Governance.vote(uint256,bool)",
+      "to": "bld:event:Governance.Voted",
+      "provenance": "resolved",
+      "steps": [
+        10
+      ],
+      "attrs": {},
+      "path": [
+        [
+          57.25,
+          6.0
+        ],
+        [
+          57.25,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          88.5
+        ],
+        [
+          25.0,
+          88.5
+        ],
+        [
+          25.0,
+          91.5
+        ]
+      ]
+    },
+    {
+      "id": "link:emits:fn:Staking._settle(address)>event:Staking.Claimed",
+      "kind": "emits",
+      "from": "bld:fn:Staking._settle(address)",
+      "to": "bld:event:Staking.Claimed",
+      "provenance": "resolved",
+      "steps": [
+        5
+      ],
+      "attrs": {},
+      "path": [
+        [
+          160.75,
+          87.5
+        ],
+        [
+          160.75,
+          84.5
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          127.0,
+          116.0
+        ],
+        [
+          158.0,
+          116.0
+        ],
+        [
+          158.0,
+          119.0
+        ]
+      ]
+    },
+    {
+      "id": "link:emits:fn:Staking.stake(uint256)>event:Staking.Staked",
+      "kind": "emits",
+      "from": "bld:fn:Staking.stake(uint256)",
+      "to": "bld:event:Staking.Staked",
+      "provenance": "resolved",
+      "steps": [
+        5
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.5,
+          6.0
+        ],
+        [
+          142.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          116.0
+        ],
+        [
+          138.0,
+          116.0
+        ],
+        [
+          138.0,
+          119.0
+        ]
+      ]
+    },
+    {
+      "id": "link:emits:fn:Staking.withdraw(uint256)>event:Staking.Withdrawn",
+      "kind": "emits",
+      "from": "bld:fn:Staking.withdraw(uint256)",
+      "to": "bld:event:Staking.Withdrawn",
+      "provenance": "resolved",
+      "steps": [
+        6
+      ],
+      "attrs": {},
+      "path": [
+        [
+          161.75,
+          6.0
+        ],
+        [
+          161.75,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          116.0
+        ],
+        [
+          148.0,
+          116.0
+        ],
+        [
+          148.0,
+          119.0
+        ]
+      ]
+    },
+    {
+      "id": "link:emits:fn:Token._move(address,address,uint256)>event:Token.Transfer",
+      "kind": "emits",
+      "from": "bld:fn:Token._move(address,address,uint256)",
+      "to": "bld:event:Token.Transfer",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          36.25,
+          240.0
+        ],
+        [
+          36.25,
+          237.0
+        ],
+        [
+          4.0,
+          237.0
+        ],
+        [
+          4.0,
+          267.5
+        ],
+        [
+          25.0,
+          267.5
+        ],
+        [
+          25.0,
+          270.5
+        ]
+      ]
+    },
+    {
+      "id": "link:emits:fn:Token.approve(address,uint256)>event:Token.Approval",
+      "kind": "emits",
+      "from": "bld:fn:Token.approve(address,uint256)",
+      "to": "bld:event:Token.Approval",
+      "provenance": "resolved",
+      "steps": [
+        2
+      ],
+      "attrs": {},
+      "path": [
+        [
+          19.0,
+          159.0
+        ],
+        [
+          19.0,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          267.5
+        ],
+        [
+          15.0,
+          267.5
+        ],
+        [
+          15.0,
+          270.5
+        ]
+      ]
+    },
+    {
+      "id": "link:emits:fn:Token.mint(address,uint256)>event:Token.Transfer",
+      "kind": "emits",
+      "from": "bld:fn:Token.mint(address,uint256)",
+      "to": "bld:event:Token.Transfer",
+      "provenance": "resolved",
+      "steps": [
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          56.25,
+          159.0
+        ],
+        [
+          56.25,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          267.5
+        ],
+        [
+          25.0,
+          267.5
+        ],
+        [
+          25.0,
+          270.5
+        ]
+      ]
+    },
+    {
+      "id": "link:external_call:fn:Governance.propose(string)>var:Staking.staked",
+      "kind": "external_call",
+      "from": "bld:fn:Governance.propose(string)",
+      "to": "bld:var:Staking.staked",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {
+        "via": [
+          "getter"
+        ],
+        "sends_value": false
+      },
+      "path": [
+        [
+          19.5,
+          6.0
+        ],
+        [
+          19.5,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          -7.0
+        ],
+        [
+          127.0,
+          -7.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          175.0,
+          60.5
+        ],
+        [
+          175.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:external_call:fn:Governance.vote(uint256,bool)>var:Staking.staked",
+      "kind": "external_call",
+      "from": "bld:fn:Governance.vote(uint256,bool)",
+      "to": "bld:var:Staking.staked",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {
+        "via": [
+          "getter"
+        ],
+        "sends_value": false
+      },
+      "path": [
+        [
+          57.25,
+          6.0
+        ],
+        [
+          57.25,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          -7.0
+        ],
+        [
+          127.0,
+          -7.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          175.0,
+          60.5
+        ],
+        [
+          175.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:external_call:fn:Staking._settle(address)>fn:Token.mint(address,uint256)",
+      "kind": "external_call",
+      "from": "bld:fn:Staking._settle(address)",
+      "to": "bld:fn:Token.mint(address,uint256)",
+      "provenance": "inferred",
+      "steps": [
+        4
+      ],
+      "attrs": {
+        "via": [
+          "interface"
+        ],
+        "sends_value": false
+      },
+      "path": [
+        [
+          160.75,
+          87.5
+        ],
+        [
+          160.75,
+          84.5
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          127.0,
+          -7.0
+        ],
+        [
+          -7.0,
+          -7.0
+        ],
+        [
+          -7.0,
+          146.0
+        ],
+        [
+          4.0,
+          146.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          56.25,
+          156.0
+        ],
+        [
+          56.25,
+          159.0
+        ]
+      ]
+    },
+    {
+      "id": "link:external_call:fn:Staking.stake(uint256)>fn:Token.transferFrom(address,address,uint256)",
+      "kind": "external_call",
+      "from": "bld:fn:Staking.stake(uint256)",
+      "to": "bld:fn:Token.transferFrom(address,address,uint256)",
+      "provenance": "inferred",
+      "steps": [
+        2
+      ],
+      "attrs": {
+        "via": [
+          "interface"
+        ],
+        "sends_value": false
+      },
+      "path": [
+        [
+          142.5,
+          6.0
+        ],
+        [
+          142.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          -7.0
+        ],
+        [
+          -7.0,
+          -7.0
+        ],
+        [
+          -7.0,
+          146.0
+        ],
+        [
+          4.0,
+          146.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          37.5,
+          156.0
+        ],
+        [
+          37.5,
+          159.0
+        ]
+      ]
+    },
+    {
+      "id": "link:external_call:fn:Staking.withdraw(uint256)>fn:Token.transfer(address,uint256)",
+      "kind": "external_call",
+      "from": "bld:fn:Staking.withdraw(uint256)",
+      "to": "bld:fn:Token.transfer(address,uint256)",
+      "provenance": "inferred",
+      "steps": [
+        5
+      ],
+      "attrs": {
+        "via": [
+          "interface"
+        ],
+        "sends_value": false
+      },
+      "path": [
+        [
+          161.75,
+          6.0
+        ],
+        [
+          161.75,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          -7.0
+        ],
+        [
+          -7.0,
+          -7.0
+        ],
+        [
+          -7.0,
+          146.0
+        ],
+        [
+          4.0,
+          146.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          74.25,
+          156.0
+        ],
+        [
+          74.25,
+          159.0
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Governance.execute(uint256)>var:Governance.proposals",
+      "kind": "reads",
+      "from": "bld:fn:Governance.execute(uint256)",
+      "to": "bld:var:Governance.proposals",
+      "provenance": "resolved",
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          38.0,
+          6.0
+        ],
+        [
+          38.0,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          28.0,
+          35.5
+        ],
+        [
+          28.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Governance.propose(string)>var:Governance.proposals",
+      "kind": "reads",
+      "from": "bld:fn:Governance.propose(string)",
+      "to": "bld:var:Governance.proposals",
+      "provenance": "resolved",
+      "steps": [
+        2,
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          19.5,
+          6.0
+        ],
+        [
+          19.5,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          28.0,
+          35.5
+        ],
+        [
+          28.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Governance.propose(string)>var:Governance.staking",
+      "kind": "reads",
+      "from": "bld:fn:Governance.propose(string)",
+      "to": "bld:var:Governance.staking",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          19.5,
+          6.0
+        ],
+        [
+          19.5,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          16.0,
+          35.5
+        ],
+        [
+          16.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Governance.vote(uint256,bool)>var:Governance.proposals",
+      "kind": "reads",
+      "from": "bld:fn:Governance.vote(uint256,bool)",
+      "to": "bld:var:Governance.proposals",
+      "provenance": "resolved",
+      "steps": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "attrs": {},
+      "path": [
+        [
+          57.25,
+          6.0
+        ],
+        [
+          57.25,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          28.0,
+          35.5
+        ],
+        [
+          28.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Governance.vote(uint256,bool)>var:Governance.staking",
+      "kind": "reads",
+      "from": "bld:fn:Governance.vote(uint256,bool)",
+      "to": "bld:var:Governance.staking",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          57.25,
+          6.0
+        ],
+        [
+          57.25,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          16.0,
+          35.5
+        ],
+        [
+          16.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Governance.vote(uint256,bool)>var:Governance.voted",
+      "kind": "reads",
+      "from": "bld:fn:Governance.vote(uint256,bool)",
+      "to": "bld:var:Governance.voted",
+      "provenance": "resolved",
+      "steps": [
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          57.25,
+          6.0
+        ],
+        [
+          57.25,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          40.0,
+          35.5
+        ],
+        [
+          40.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking._settle(address)>var:Staking.token",
+      "kind": "reads",
+      "from": "bld:fn:Staking._settle(address)",
+      "to": "bld:var:Staking.token",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          160.75,
+          87.5
+        ],
+        [
+          160.75,
+          84.5
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          163.0,
+          60.5
+        ],
+        [
+          163.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.pending(address)>var:Staking.lastClaim",
+      "kind": "reads",
+      "from": "bld:fn:Staking.pending(address)",
+      "to": "bld:var:Staking.lastClaim",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          197.5,
+          6.0
+        ],
+        [
+          197.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          199.0,
+          60.5
+        ],
+        [
+          199.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.pending(address)>var:Staking.rewardRate",
+      "kind": "reads",
+      "from": "bld:fn:Staking.pending(address)",
+      "to": "bld:var:Staking.rewardRate",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          197.5,
+          6.0
+        ],
+        [
+          197.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          187.0,
+          60.5
+        ],
+        [
+          187.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.pending(address)>var:Staking.staked",
+      "kind": "reads",
+      "from": "bld:fn:Staking.pending(address)",
+      "to": "bld:var:Staking.staked",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          197.5,
+          6.0
+        ],
+        [
+          197.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          175.0,
+          60.5
+        ],
+        [
+          175.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.stake(uint256)>var:Staking.staked",
+      "kind": "reads",
+      "from": "bld:fn:Staking.stake(uint256)",
+      "to": "bld:var:Staking.staked",
+      "provenance": "resolved",
+      "steps": [
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.5,
+          6.0
+        ],
+        [
+          142.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          175.0,
+          60.5
+        ],
+        [
+          175.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.stake(uint256)>var:Staking.token",
+      "kind": "reads",
+      "from": "bld:fn:Staking.stake(uint256)",
+      "to": "bld:var:Staking.token",
+      "provenance": "resolved",
+      "steps": [
+        2
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.5,
+          6.0
+        ],
+        [
+          142.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          163.0,
+          60.5
+        ],
+        [
+          163.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.stake(uint256)>var:Staking.totalStaked",
+      "kind": "reads",
+      "from": "bld:fn:Staking.stake(uint256)",
+      "to": "bld:var:Staking.totalStaked",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.5,
+          6.0
+        ],
+        [
+          142.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          151.0,
+          60.5
+        ],
+        [
+          151.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.withdraw(uint256)>var:Staking.staked",
+      "kind": "reads",
+      "from": "bld:fn:Staking.withdraw(uint256)",
+      "to": "bld:var:Staking.staked",
+      "provenance": "resolved",
+      "steps": [
+        1,
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          161.75,
+          6.0
+        ],
+        [
+          161.75,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          175.0,
+          60.5
+        ],
+        [
+          175.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.withdraw(uint256)>var:Staking.token",
+      "kind": "reads",
+      "from": "bld:fn:Staking.withdraw(uint256)",
+      "to": "bld:var:Staking.token",
+      "provenance": "resolved",
+      "steps": [
+        5
+      ],
+      "attrs": {},
+      "path": [
+        [
+          161.75,
+          6.0
+        ],
+        [
+          161.75,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          163.0,
+          60.5
+        ],
+        [
+          163.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Staking.withdraw(uint256)>var:Staking.totalStaked",
+      "kind": "reads",
+      "from": "bld:fn:Staking.withdraw(uint256)",
+      "to": "bld:var:Staking.totalStaked",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          161.75,
+          6.0
+        ],
+        [
+          161.75,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          151.0,
+          60.5
+        ],
+        [
+          151.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Token._move(address,address,uint256)>var:Token.balanceOf",
+      "kind": "reads",
+      "from": "bld:fn:Token._move(address,address,uint256)",
+      "to": "bld:var:Token.balanceOf",
+      "provenance": "resolved",
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          36.25,
+          240.0
+        ],
+        [
+          36.25,
+          237.0
+        ],
+        [
+          4.0,
+          237.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          76.0,
+          213.0
+        ],
+        [
+          76.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Token.mint(address,uint256)>var:Token.balanceOf",
+      "kind": "reads",
+      "from": "bld:fn:Token.mint(address,uint256)",
+      "to": "bld:var:Token.balanceOf",
+      "provenance": "resolved",
+      "steps": [
+        2
+      ],
+      "attrs": {},
+      "path": [
+        [
+          56.25,
+          159.0
+        ],
+        [
+          56.25,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          76.0,
+          213.0
+        ],
+        [
+          76.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Token.mint(address,uint256)>var:Token.totalSupply",
+      "kind": "reads",
+      "from": "bld:fn:Token.mint(address,uint256)",
+      "to": "bld:var:Token.totalSupply",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          56.25,
+          159.0
+        ],
+        [
+          56.25,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          64.0,
+          213.0
+        ],
+        [
+          64.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:reads:fn:Token.transferFrom(address,address,uint256)>var:Token.allowance",
+      "kind": "reads",
+      "from": "bld:fn:Token.transferFrom(address,address,uint256)",
+      "to": "bld:var:Token.allowance",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          37.5,
+          159.0
+        ],
+        [
+          37.5,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          40.0,
+          213.0
+        ],
+        [
+          40.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Governance.constructor(Staking)>var:Governance.staking",
+      "kind": "writes",
+      "from": "bld:fn:Governance.constructor(Staking)",
+      "to": "bld:var:Governance.staking",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          18.5,
+          62.5
+        ],
+        [
+          18.5,
+          59.5
+        ],
+        [
+          4.0,
+          59.5
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          16.0,
+          35.5
+        ],
+        [
+          16.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Governance.execute(uint256)>var:Governance.proposals",
+      "kind": "writes",
+      "from": "bld:fn:Governance.execute(uint256)",
+      "to": "bld:var:Governance.proposals",
+      "provenance": "resolved",
+      "steps": [
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          38.0,
+          6.0
+        ],
+        [
+          38.0,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          28.0,
+          35.5
+        ],
+        [
+          28.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Governance.propose(string)>var:Governance.proposals",
+      "kind": "writes",
+      "from": "bld:fn:Governance.propose(string)",
+      "to": "bld:var:Governance.proposals",
+      "provenance": "resolved",
+      "steps": [
+        2
+      ],
+      "attrs": {},
+      "path": [
+        [
+          19.5,
+          6.0
+        ],
+        [
+          19.5,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          28.0,
+          35.5
+        ],
+        [
+          28.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Governance.vote(uint256,bool)>var:Governance.proposals",
+      "kind": "writes",
+      "from": "bld:fn:Governance.vote(uint256,bool)",
+      "to": "bld:var:Governance.proposals",
+      "provenance": "resolved",
+      "steps": [
+        7,
+        8
+      ],
+      "attrs": {},
+      "path": [
+        [
+          57.25,
+          6.0
+        ],
+        [
+          57.25,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          28.0,
+          35.5
+        ],
+        [
+          28.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Governance.vote(uint256,bool)>var:Governance.voted",
+      "kind": "writes",
+      "from": "bld:fn:Governance.vote(uint256,bool)",
+      "to": "bld:var:Governance.voted",
+      "provenance": "resolved",
+      "steps": [
+        5
+      ],
+      "attrs": {},
+      "path": [
+        [
+          57.25,
+          6.0
+        ],
+        [
+          57.25,
+          3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          4.0,
+          35.5
+        ],
+        [
+          40.0,
+          35.5
+        ],
+        [
+          40.0,
+          38.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking._settle(address)>var:Staking.lastClaim",
+      "kind": "writes",
+      "from": "bld:fn:Staking._settle(address)",
+      "to": "bld:var:Staking.lastClaim",
+      "provenance": "resolved",
+      "steps": [
+        2
+      ],
+      "attrs": {},
+      "path": [
+        [
+          160.75,
+          87.5
+        ],
+        [
+          160.75,
+          84.5
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          199.0,
+          60.5
+        ],
+        [
+          199.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking.constructor(IToken,uint256)>var:Staking.owner",
+      "kind": "writes",
+      "from": "bld:fn:Staking.constructor(IToken,uint256)",
+      "to": "bld:var:Staking.owner",
+      "provenance": "resolved",
+      "steps": [
+        2
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.0,
+          87.5
+        ],
+        [
+          142.0,
+          84.5
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          139.0,
+          60.5
+        ],
+        [
+          139.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking.constructor(IToken,uint256)>var:Staking.rewardRate",
+      "kind": "writes",
+      "from": "bld:fn:Staking.constructor(IToken,uint256)",
+      "to": "bld:var:Staking.rewardRate",
+      "provenance": "resolved",
+      "steps": [
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.0,
+          87.5
+        ],
+        [
+          142.0,
+          84.5
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          187.0,
+          60.5
+        ],
+        [
+          187.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking.constructor(IToken,uint256)>var:Staking.token",
+      "kind": "writes",
+      "from": "bld:fn:Staking.constructor(IToken,uint256)",
+      "to": "bld:var:Staking.token",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.0,
+          87.5
+        ],
+        [
+          142.0,
+          84.5
+        ],
+        [
+          127.0,
+          84.5
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          163.0,
+          60.5
+        ],
+        [
+          163.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking.setRate(uint256)>var:Staking.rewardRate",
+      "kind": "writes",
+      "from": "bld:fn:Staking.setRate(uint256)",
+      "to": "bld:var:Staking.rewardRate",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          180.25,
+          6.0
+        ],
+        [
+          180.25,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          187.0,
+          60.5
+        ],
+        [
+          187.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking.stake(uint256)>var:Staking.staked",
+      "kind": "writes",
+      "from": "bld:fn:Staking.stake(uint256)",
+      "to": "bld:var:Staking.staked",
+      "provenance": "resolved",
+      "steps": [
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.5,
+          6.0
+        ],
+        [
+          142.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          175.0,
+          60.5
+        ],
+        [
+          175.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking.stake(uint256)>var:Staking.totalStaked",
+      "kind": "writes",
+      "from": "bld:fn:Staking.stake(uint256)",
+      "to": "bld:var:Staking.totalStaked",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          142.5,
+          6.0
+        ],
+        [
+          142.5,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          151.0,
+          60.5
+        ],
+        [
+          151.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking.withdraw(uint256)>var:Staking.staked",
+      "kind": "writes",
+      "from": "bld:fn:Staking.withdraw(uint256)",
+      "to": "bld:var:Staking.staked",
+      "provenance": "resolved",
+      "steps": [
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          161.75,
+          6.0
+        ],
+        [
+          161.75,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          175.0,
+          60.5
+        ],
+        [
+          175.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Staking.withdraw(uint256)>var:Staking.totalStaked",
+      "kind": "writes",
+      "from": "bld:fn:Staking.withdraw(uint256)",
+      "to": "bld:var:Staking.totalStaked",
+      "provenance": "resolved",
+      "steps": [
+        4
+      ],
+      "attrs": {},
+      "path": [
+        [
+          161.75,
+          6.0
+        ],
+        [
+          161.75,
+          3.0
+        ],
+        [
+          127.0,
+          3.0
+        ],
+        [
+          127.0,
+          60.5
+        ],
+        [
+          151.0,
+          60.5
+        ],
+        [
+          151.0,
+          63.5
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Token._move(address,address,uint256)>var:Token.balanceOf",
+      "kind": "writes",
+      "from": "bld:fn:Token._move(address,address,uint256)",
+      "to": "bld:var:Token.balanceOf",
+      "provenance": "resolved",
+      "steps": [
+        2,
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          36.25,
+          240.0
+        ],
+        [
+          36.25,
+          237.0
+        ],
+        [
+          4.0,
+          237.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          76.0,
+          213.0
+        ],
+        [
+          76.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Token.approve(address,uint256)>var:Token.allowance",
+      "kind": "writes",
+      "from": "bld:fn:Token.approve(address,uint256)",
+      "to": "bld:var:Token.allowance",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          19.0,
+          159.0
+        ],
+        [
+          19.0,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          40.0,
+          213.0
+        ],
+        [
+          40.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Token.constructor()>var:Token.owner",
+      "kind": "writes",
+      "from": "bld:fn:Token.constructor()",
+      "to": "bld:var:Token.owner",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          18.5,
+          240.0
+        ],
+        [
+          18.5,
+          237.0
+        ],
+        [
+          4.0,
+          237.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          28.0,
+          213.0
+        ],
+        [
+          28.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Token.mint(address,uint256)>var:Token.balanceOf",
+      "kind": "writes",
+      "from": "bld:fn:Token.mint(address,uint256)",
+      "to": "bld:var:Token.balanceOf",
+      "provenance": "resolved",
+      "steps": [
+        2
+      ],
+      "attrs": {},
+      "path": [
+        [
+          56.25,
+          159.0
+        ],
+        [
+          56.25,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          76.0,
+          213.0
+        ],
+        [
+          76.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Token.mint(address,uint256)>var:Token.totalSupply",
+      "kind": "writes",
+      "from": "bld:fn:Token.mint(address,uint256)",
+      "to": "bld:var:Token.totalSupply",
+      "provenance": "resolved",
+      "steps": [
+        1
+      ],
+      "attrs": {},
+      "path": [
+        [
+          56.25,
+          159.0
+        ],
+        [
+          56.25,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          64.0,
+          213.0
+        ],
+        [
+          64.0,
+          216.0
+        ]
+      ]
+    },
+    {
+      "id": "link:writes:fn:Token.transferFrom(address,address,uint256)>var:Token.allowance",
+      "kind": "writes",
+      "from": "bld:fn:Token.transferFrom(address,address,uint256)",
+      "to": "bld:var:Token.allowance",
+      "provenance": "resolved",
+      "steps": [
+        3
+      ],
+      "attrs": {},
+      "path": [
+        [
+          37.5,
+          159.0
+        ],
+        [
+          37.5,
+          156.0
+        ],
+        [
+          4.0,
+          156.0
+        ],
+        [
+          4.0,
+          213.0
+        ],
+        [
+          40.0,
+          213.0
+        ],
+        [
+          40.0,
+          216.0
+        ]
+      ]
+    }
+  ],
+  "diagnostics": []
+}

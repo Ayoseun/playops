@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1",
+  "name": "protocol",
+  "root": ".",
+  "framework": "plain",
+  "revision": null,
+  "solc": {
+    "requested": null,
+    "pragmas": [
+      "^0.8.20"
+    ],
+    "selected": "0.8.20"
+  },
+  "sources": [
+    {
+      "path": "Governance.sol",
+      "sha256": "fb01196a32e5834f41fc76d16b289b2df26fa0dc5032d19ba7966c2b319fc3e8",
+      "pragma": "^0.8.20",
+      "imports": [
+        "Staking.sol"
+      ],
+      "external_imports": []
+    },
+    {
+      "path": "IToken.sol",
+      "sha256": "4e60fd2679e6840c397fe7d1725fd5767ee3510bcba02bc4bfa4e8ad0fc0ae0b",
+      "pragma": "^0.8.20",
+      "imports": [],
+      "external_imports": []
+    },
+    {
+      "path": "Staking.sol",
+      "sha256": "ca041c480a05ba99a743890f49fa775676c1f10dc6428f2904ea83cae72a8bef",
+      "pragma": "^0.8.20",
+      "imports": [
+        "IToken.sol"
+      ],
+      "external_imports": []
+    },
+    {
+      "path": "Token.sol",
+      "sha256": "a0317580b786abd79824dedfbe3ec60e1e0cc05e57facb8190ce49a612f6ee3b",
+      "pragma": "^0.8.20",
+      "imports": [
+        "IToken.sol"
+      ],
+      "external_imports": []
+    }
+  ],
+  "entrypoints": [
+    "Governance.sol",
+    "Token.sol"
+  ],
+  "remappings": [],
+  "diagnostics": []
+}

@@ -1,0 +1,18 @@
+[project]
+name = "playops-analyzer"
+version = "0.2.0"
+description = "PlayOps analyzer engine: project manifest -> normalized, provenance-tagged code graph (IR)"
+requires-python = ">=3.10"
+dependencies = ["slither-analyzer>=0.10"]
+
+[project.optional-dependencies]
+dev = ["pytest", "jsonschema"]
+
+[project.scripts]
+playops-analyze = "playops_analyzer.cli:main"
+
+[tool.setuptools]
+packages = ["playops_analyzer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,27 +1,29 @@
-# Running PlayOps on a contract
+# Running PlayOps on a project
 
 ```bash
-# 1. Install
-pip install -r analyzer/requirements.txt
-pip install -e world[dev]
-solc-select install 0.8.20 && solc-select use 0.8.20   # match your contract's pragma
+# one-time setup (Python 3.11+)
+pip install solc-select && solc-select install 0.8.20 && solc-select use 0.8.20
+make install
 
-# 2. Analyze: Solidity -> graph (structure only, no vulnerability detectors)
-python analyzer/analyze.py path/to/Contract.sol -o graph.json
-
-# 3. Layout: graph -> world (deterministic, validated)
-playops-world graph.json -o world.json
-
-# 4. View: open viewer/index.html in a browser, Menu -> "Load world.json…"
+# 1. Ingest: project -> manifest
+playops-ingest path/to/project -o build/manifest.json        # a directory or a single .sol file
+# 2. Analyze: manifest -> graph (structure + provenance, no vulnerability detection)
+playops-analyze build/manifest.json -o build/graph.json      # --solc PATH or PLAYOPS_SOLC to pick a compiler
+# 3. Layout: graph -> world
+playops-world build/graph.json -o build/world.json
+# 4. View: open viewer/index.html, Menu -> "Load world.json…"
 ```
 
-Rebuild the viewer after editing `viewer/src/engine.js` or `loop.js`:
+Or run everything on the bundled examples: `make demo`.
 
-```bash
-python viewer/src/assemble.py            # embeds examples/*.world.json
-python viewer/src/assemble.py my.world.json   # embeds your own world(s)
-```
+Other commands:
 
-Tests: `cd world && pytest`.
+| Command | What it does |
+|---|---|
+| `make test` | All three test suites |
+| `make viewer` | Rebuild `viewer/index.html` after editing `viewer/src/` or the examples |
+| `make check` | Fail if the generated viewer or examples are out of date (used in CI) |
 
-Current limits: single self-contained `.sol` file input, Solidity/EVM only, viewer loads three.js from a CDN.
+Compiler: the analyzer needs a `solc` that matches the project's pragma. `playops-ingest` reports the version it selected.
+
+Limits today: Solidity/EVM only; Foundry and Hardhat projects are detected but need `forge`/`npx hardhat` installed and are untested in CI.

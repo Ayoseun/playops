@@ -2,7 +2,7 @@
 """Build viewer/index.html from the engine base (poc-base.html), engine.js, loop.js and example worlds.
 
 Usage (from repo root): python viewer/src/assemble.py [world.json ...]
-With no arguments it embeds examples/vault.world.json and examples/protocol.world.json.
+With no arguments it embeds every examples/*/world.json.
 """
 import json, re, sys
 from pathlib import Path
@@ -45,11 +45,11 @@ def slim(p):
     return {"source": w["source"], "bounds": w["bounds"], "trunk": w["trunk"], "avenues": w["avenues"],
             "districts": [{"id": d["id"], "graph_id": d["graph_id"], "name": d["name"], "archetype": d["archetype"], "rect": d["rect"], "spine": d["spine"], "gate": [d["gate"]["x"], d["gate"]["z"]], "streets": d["streets"]} for d in w["districts"]],
             "buildings": [{k: b[k] for k in ("graph_id", "archetype", "rect", "height", "door", "label", "attrs", "location")} for b in w["buildings"]],
-            "links": [{"kind": l["kind"], "from": l["from"], "to": l["to"], "path": l["path"]} for l in w["links"]]}
+            "links": [{"kind": l["kind"], "from": l["from"], "to": l["to"], "provenance": l.get("provenance", "resolved"), "path": l["path"]} for l in w["links"]]}
 
 
-files = [Path(a) for a in sys.argv[1:]] or [ROOT / "examples/vault.world.json", ROOT / "examples/protocol.world.json"]
-worlds = {f.name.replace(".world.json", "").replace(".json", "").title(): slim(f) for f in files}
+files = [Path(a) for a in sys.argv[1:]] or sorted((ROOT / "examples").glob("*/world.json"))
+worlds = {(f.resolve().parent.name if f.name == "world.json" else f.stem.replace(".world", "")).title(): slim(f) for f in files}
 data = "const WORLDS=" + json.dumps(worlds, separators=(",", ":")) + ";"
 out = "\n".join([head, ui, seg(54, 69), ren, seg(114, 153), seg(176, 198), L[258], rib, car, data,
                  (SRC / "engine.js").read_text(), seg(389, 412), (SRC / "loop.js").read_text()])
