@@ -16,6 +16,11 @@ world.json       (schema/world.v0.2)
       |  viewer/               three.js renderer (ZeroLend engine) + inspection
       v
 researcher
+
+scenario.json + graph.json
+      |  execution-engine/     compile, run on Anvil (real EVM), map opcodes to graph IDs
+      v
+trace.json       (schema/execution-trace.v0.1)   -> replay and avatar actions (next)
 ```
 
 ## Folders
@@ -25,6 +30,7 @@ researcher
 | `ingestion/` | Project discovery. Output is deterministic (no timestamps) | Python 3.11+ |
 | `analyzer-engine/` | Manifest to graph. Slither provides structure only; detectors are never run | Python |
 | `world-engine/` | Graph to world. Pure functions, no randomness | Python |
+| `execution-engine/` | Runs scenarios on a real EVM (Anvil) and maps the trace to graph IDs. Behavior comes only from the VM | Python 3.11+ |
 | `viewer/` | Renders any `world.json`. `src/` holds the engine; `index.html` is generated | JavaScript (three.js) |
 | `schema/` | JSON Schemas and the ID and provenance rules | JSON |
 | `examples/` | Sample projects with committed artifacts; they double as golden test fixtures | Solidity, JSON |
@@ -37,7 +43,7 @@ researcher
 5. **Checked.** Schemas validate artifacts, and the layout verifies its own invariants (coverage, no overlaps, links never cross buildings).
 
 ## Not built yet
-- **Execution engine** (README Phase 3): real EVM execution of compiled bytecode (Anvil/REVM), traces mapped back to graph IDs. Behavior must come from the VM, never from a reimplementation.
+- **Execution engine, remaining work:** the spike runs scripted scenarios on Anvil and maps storage reads/writes, calls, logs and reverts to graph IDs. Not yet: replay in the viewer, interactive calls from the avatar, snapshots/forking, delegatecall/proxy attribution tests, structs and dynamic types in call arguments, and mainnet forking.
 - **Avatar and actors** (Phase 5): movement, calling functions, wallets, and an execution timeline.
 - **Ingestion depth:** Foundry/Hardhat projects are detected and handed to Slither, but that path is untested here. Remapped dependencies, proxies, structs, enums and errors are not yet in the IR.
 - **Large-repo level of detail** in the viewer, and visual regression tests.

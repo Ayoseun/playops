@@ -1,0 +1,13 @@
+{
+  "name": "vault-reentrant-wallet",
+  "manifest": "../../vault/manifest.json",
+  "graph": "../../vault/graph.json",
+  "extra_sources": ["ReentrantWallet.sol"],
+  "watch": ["alice"],
+  "steps": [
+    { "id": "deploy", "do": "deploy", "contract": "Vault", "as": "vault", "from": "deployer" },
+    { "id": "alice-deposits", "do": "call", "to": "vault", "fn": "deposit()", "from": "alice", "value": "10 ether" },
+    { "id": "deploy-wallet", "do": "deploy", "contract": "ReentrantWallet", "as": "wallet", "args": ["@vault"], "from": "mallory" },
+    { "id": "wallet-attacks", "do": "call", "to": "wallet", "fn": "attack()", "from": "mallory", "value": "1 ether" }
+  ]
+}

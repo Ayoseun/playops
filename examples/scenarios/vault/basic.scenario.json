@@ -1,0 +1,13 @@
+{
+  "name": "vault-basic",
+  "manifest": "../../vault/manifest.json",
+  "graph": "../../vault/graph.json",
+  "watch": ["alice", "bob"],
+  "steps": [
+    { "id": "deploy", "do": "deploy", "contract": "Vault", "as": "vault", "from": "deployer" },
+    { "id": "alice-deposits", "do": "call", "to": "vault", "fn": "deposit()", "from": "alice", "value": "10 ether" },
+    { "id": "bob-deposits", "do": "call", "to": "vault", "fn": "deposit()", "from": "bob", "value": "5 ether" },
+    { "id": "alice-withdraws", "do": "call", "to": "vault", "fn": "withdraw(uint256)", "args": ["4 ether"], "from": "alice" },
+    { "id": "alice-overdraws", "do": "call", "to": "vault", "fn": "withdraw(uint256)", "args": ["100 ether"], "from": "alice" }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://playops.dev/schema/execution-trace.v0.1.schema.json",
+  "title": "PlayOps execution trace v0.1",
+  "description": "Real EVM execution (Anvil), mapped to code-graph IDs. Every event comes from an executed opcode.",
+  "type": "object",
+  "required": ["schema_version", "scenario", "graph_schema_version", "chain", "actors", "instances", "steps"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "scenario": { "type": "string" },
+    "graph": { "type": ["string", "null"] },
+    "graph_schema_version": { "type": "string" },
+    "chain": { "type": "object", "required": ["client"] },
+    "actors": { "type": "object", "additionalProperties": { "type": "string" } },
+    "instances": { "type": "object", "additionalProperties": { "type": "object", "required": ["address", "contract"] } },
+    "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } }
+  },
+  "$defs": {
+    "step": {
+      "type": "object", "required": ["index", "id", "do", "from", "status", "gas_used", "events", "balances"],
+      "properties": {
+        "do": { "enum": ["deploy", "call"] },
+        "status": { "enum": ["success", "reverted"] },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+      }
+    },
+    "event": {
+      "type": "object", "required": ["n", "kind", "depth"],
+      "properties": {
+        "n": { "type": "integer" },
+        "kind": { "enum": ["step", "sload", "sstore", "call", "log", "revert"] },
+        "depth": { "type": "integer", "minimum": 1 },
+        "fn": { "type": ["string", "null"], "description": "graph id of the function or modifier executing; null for code outside the analyzed project" },
+        "step": { "type": ["integer", "null"], "description": "graph step id within fn" },
+        "line": { "type": ["integer", "null"] },
+        "var": { "type": ["string", "null"], "description": "graph id of the state variable (sload/sstore)" },
+        "event": { "type": ["string", "null"], "description": "graph id of the emitted event (log)" },
+        "to_fn": { "type": ["string", "null"], "description": "graph id of the called function (call)" },
+        "success": { "type": ["boolean", "null"], "description": "call result" },
+        "reason": { "type": ["string", "null"], "description": "revert reason" }
+      }
+    }
+  }
+}

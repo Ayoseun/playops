@@ -1,0 +1,683 @@
+{
+  "schema_version": "0.1",
+  "scenario": "vault-reentrant-wallet",
+  "graph": "vault",
+  "graph_schema_version": "0.2",
+  "chain": {
+    "client": "anvil"
+  },
+  "actors": {
+    "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+    "alice": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "bob": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+    "mallory": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+    "carol": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+    "dave": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+    "erin": "0x976ea74026e726554db657fa54763abd0c3a0aa9",
+    "frank": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+    "grace": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+    "heidi": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720"
+  },
+  "instances": {
+    "vault": {
+      "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "contract": "Vault"
+    },
+    "wallet": {
+      "address": "0x057ef64e23666f000b34ae31332854acbd1c8544",
+      "contract": "ReentrantWallet"
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "id": "deploy",
+      "do": "deploy",
+      "from": "deployer",
+      "contract": "Vault",
+      "as": "vault",
+      "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "status": "success",
+      "gas_used": 638781,
+      "events": [],
+      "balances": {
+        "alice": "10000000000000000000000",
+        "vault": "0"
+      }
+    },
+    {
+      "index": 1,
+      "id": "alice-deposits",
+      "do": "call",
+      "from": "alice",
+      "to": "vault",
+      "contract": "Vault",
+      "fn": "fn:Vault.deposit()",
+      "signature": "deposit()",
+      "value": "0x8ac7230489e80000",
+      "status": "success",
+      "gas_used": 69731,
+      "events": [
+        {
+          "n": 0,
+          "kind": "step",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "step": 0,
+          "line": 27
+        },
+        {
+          "n": 1,
+          "kind": "step",
+          "depth": 1,
+          "fn": "mod:Vault.whenNotPaused",
+          "step": 1,
+          "line": 19
+        },
+        {
+          "n": 2,
+          "kind": "sload",
+          "depth": 1,
+          "fn": "mod:Vault.whenNotPaused",
+          "var": "var:Vault.paused",
+          "slot": "0x0",
+          "keys": [],
+          "step": 1,
+          "line": 19,
+          "contract": "Vault"
+        },
+        {
+          "n": 3,
+          "kind": "step",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "step": 1,
+          "line": 28
+        },
+        {
+          "n": 4,
+          "kind": "sload",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "var": "var:Vault.balances",
+          "slot": "0x3c8e904cdb19937d60d41c8d984b1a8803ad6e0891b4f9e032dcec2a22c2c7f5",
+          "keys": [
+            "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+          ],
+          "step": 1,
+          "line": 28,
+          "contract": "Vault"
+        },
+        {
+          "n": 5,
+          "kind": "sstore",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "var": "var:Vault.balances",
+          "slot": "0x3c8e904cdb19937d60d41c8d984b1a8803ad6e0891b4f9e032dcec2a22c2c7f5",
+          "keys": [
+            "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+          ],
+          "step": 1,
+          "line": 28,
+          "contract": "Vault",
+          "value": "0x8ac7230489e80000"
+        },
+        {
+          "n": 6,
+          "kind": "step",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "step": 2,
+          "line": 29
+        },
+        {
+          "n": 7,
+          "kind": "sload",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "var": "var:Vault.totalDeposits",
+          "slot": "0x2",
+          "keys": [],
+          "step": 2,
+          "line": 29,
+          "contract": "Vault"
+        },
+        {
+          "n": 8,
+          "kind": "sstore",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "var": "var:Vault.totalDeposits",
+          "slot": "0x2",
+          "keys": [],
+          "step": 2,
+          "line": 29,
+          "contract": "Vault",
+          "value": "0x8ac7230489e80000"
+        },
+        {
+          "n": 9,
+          "kind": "step",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "step": 3,
+          "line": 30
+        },
+        {
+          "n": 10,
+          "kind": "log",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "event": "event:Vault.Deposited",
+          "name": "Deposited",
+          "topics": [
+            "0x2da466a7b24304f47e87fa2e1e5a81b9831ce54fec19055ce277ca2f39ba42c4",
+            "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000008ac7230489e80000",
+          "line": 30
+        },
+        {
+          "n": 11,
+          "kind": "step",
+          "depth": 1,
+          "fn": "fn:Vault.deposit()",
+          "step": 0,
+          "line": 27
+        }
+      ],
+      "balances": {
+        "alice": "9989999938614184684075",
+        "vault": "10000000000000000000"
+      }
+    },
+    {
+      "index": 2,
+      "id": "deploy-wallet",
+      "do": "deploy",
+      "from": "mallory",
+      "contract": "ReentrantWallet",
+      "as": "wallet",
+      "address": "0x057ef64e23666f000b34ae31332854acbd1c8544",
+      "status": "success",
+      "gas_used": 266952,
+      "events": [],
+      "balances": {
+        "alice": "9989999938614184684075",
+        "vault": "10000000000000000000",
+        "wallet": "0"
+      }
+    },
+    {
+      "index": 3,
+      "id": "wallet-attacks",
+      "do": "call",
+      "from": "mallory",
+      "to": "wallet",
+      "contract": "ReentrantWallet",
+      "fn": null,
+      "signature": "attack()",
+      "value": "0xde0b6b3a7640000",
+      "status": "success",
+      "gas_used": 77877,
+      "events": [
+        {
+          "n": 0,
+          "kind": "call",
+          "depth": 1,
+          "fn": null,
+          "op": "CALL",
+          "to": "vault",
+          "to_address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+          "to_contract": "Vault",
+          "to_fn": "fn:Vault.deposit()",
+          "value": "0xde0b6b3a7640000",
+          "line": 17,
+          "step": null,
+          "success": true
+        },
+        {
+          "n": 1,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "step": 0,
+          "line": 27
+        },
+        {
+          "n": 2,
+          "kind": "step",
+          "depth": 2,
+          "fn": "mod:Vault.whenNotPaused",
+          "step": 1,
+          "line": 19
+        },
+        {
+          "n": 3,
+          "kind": "sload",
+          "depth": 2,
+          "fn": "mod:Vault.whenNotPaused",
+          "var": "var:Vault.paused",
+          "slot": "0x0",
+          "keys": [],
+          "step": 1,
+          "line": 19,
+          "contract": "Vault"
+        },
+        {
+          "n": 4,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "step": 1,
+          "line": 28
+        },
+        {
+          "n": 5,
+          "kind": "sload",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "var": "var:Vault.balances",
+          "slot": "0xdf6ecb72ae7307ccaf6201dbfa558661fd87d72af3c5d26e1e608ba5b8c3efcb",
+          "keys": [
+            "0x000000000000000000000000057ef64e23666f000b34ae31332854acbd1c8544"
+          ],
+          "step": 1,
+          "line": 28,
+          "contract": "Vault"
+        },
+        {
+          "n": 6,
+          "kind": "sstore",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "var": "var:Vault.balances",
+          "slot": "0xdf6ecb72ae7307ccaf6201dbfa558661fd87d72af3c5d26e1e608ba5b8c3efcb",
+          "keys": [
+            "0x000000000000000000000000057ef64e23666f000b34ae31332854acbd1c8544"
+          ],
+          "step": 1,
+          "line": 28,
+          "contract": "Vault",
+          "value": "0xde0b6b3a7640000"
+        },
+        {
+          "n": 7,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "step": 2,
+          "line": 29
+        },
+        {
+          "n": 8,
+          "kind": "sload",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "var": "var:Vault.totalDeposits",
+          "slot": "0x2",
+          "keys": [],
+          "step": 2,
+          "line": 29,
+          "contract": "Vault"
+        },
+        {
+          "n": 9,
+          "kind": "sstore",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "var": "var:Vault.totalDeposits",
+          "slot": "0x2",
+          "keys": [],
+          "step": 2,
+          "line": 29,
+          "contract": "Vault",
+          "value": "0x98a7d9b8314c0000"
+        },
+        {
+          "n": 10,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "step": 3,
+          "line": 30
+        },
+        {
+          "n": 11,
+          "kind": "log",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "event": "event:Vault.Deposited",
+          "name": "Deposited",
+          "topics": [
+            "0x2da466a7b24304f47e87fa2e1e5a81b9831ce54fec19055ce277ca2f39ba42c4",
+            "0x57ef64e23666f000b34ae31332854acbd1c8544"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+          "line": 30
+        },
+        {
+          "n": 12,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.deposit()",
+          "step": 0,
+          "line": 27
+        },
+        {
+          "n": 13,
+          "kind": "call",
+          "depth": 1,
+          "fn": null,
+          "op": "CALL",
+          "to": "vault",
+          "to_address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+          "to_contract": "Vault",
+          "to_fn": "fn:Vault.withdraw(uint256)",
+          "value": "0x0",
+          "line": 18,
+          "step": null,
+          "success": true
+        },
+        {
+          "n": 14,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 0,
+          "line": 33
+        },
+        {
+          "n": 15,
+          "kind": "step",
+          "depth": 2,
+          "fn": "mod:Vault.whenNotPaused",
+          "step": 1,
+          "line": 19
+        },
+        {
+          "n": 16,
+          "kind": "sload",
+          "depth": 2,
+          "fn": "mod:Vault.whenNotPaused",
+          "var": "var:Vault.paused",
+          "slot": "0x0",
+          "keys": [],
+          "step": 1,
+          "line": 19,
+          "contract": "Vault"
+        },
+        {
+          "n": 17,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 1,
+          "line": 34
+        },
+        {
+          "n": 18,
+          "kind": "sload",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "var": "var:Vault.balances",
+          "slot": "0xdf6ecb72ae7307ccaf6201dbfa558661fd87d72af3c5d26e1e608ba5b8c3efcb",
+          "keys": [
+            "0x000000000000000000000000057ef64e23666f000b34ae31332854acbd1c8544"
+          ],
+          "step": 1,
+          "line": 34,
+          "contract": "Vault"
+        },
+        {
+          "n": 19,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 2,
+          "line": 35
+        },
+        {
+          "n": 20,
+          "kind": "sload",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "var": "var:Vault.balances",
+          "slot": "0xdf6ecb72ae7307ccaf6201dbfa558661fd87d72af3c5d26e1e608ba5b8c3efcb",
+          "keys": [
+            "0x000000000000000000000000057ef64e23666f000b34ae31332854acbd1c8544"
+          ],
+          "step": 2,
+          "line": 35,
+          "contract": "Vault"
+        },
+        {
+          "n": 21,
+          "kind": "sstore",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "var": "var:Vault.balances",
+          "slot": "0xdf6ecb72ae7307ccaf6201dbfa558661fd87d72af3c5d26e1e608ba5b8c3efcb",
+          "keys": [
+            "0x000000000000000000000000057ef64e23666f000b34ae31332854acbd1c8544"
+          ],
+          "step": 2,
+          "line": 35,
+          "contract": "Vault",
+          "value": "0x0"
+        },
+        {
+          "n": 22,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 3,
+          "line": 36
+        },
+        {
+          "n": 23,
+          "kind": "sload",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "var": "var:Vault.totalDeposits",
+          "slot": "0x2",
+          "keys": [],
+          "step": 3,
+          "line": 36,
+          "contract": "Vault"
+        },
+        {
+          "n": 24,
+          "kind": "sstore",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "var": "var:Vault.totalDeposits",
+          "slot": "0x2",
+          "keys": [],
+          "step": 3,
+          "line": 36,
+          "contract": "Vault",
+          "value": "0x8ac7230489e80000"
+        },
+        {
+          "n": 25,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 4,
+          "line": 37
+        },
+        {
+          "n": 26,
+          "kind": "call",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "op": "CALL",
+          "to": "wallet",
+          "to_address": "0x057ef64e23666f000b34ae31332854acbd1c8544",
+          "to_contract": "ReentrantWallet",
+          "to_fn": null,
+          "value": "0xde0b6b3a7640000",
+          "line": 37,
+          "step": 4,
+          "success": true
+        },
+        {
+          "n": 27,
+          "kind": "sload",
+          "depth": 3,
+          "fn": null,
+          "var": null,
+          "slot": "0x0",
+          "keys": [],
+          "step": null,
+          "line": 22,
+          "contract": "ReentrantWallet"
+        },
+        {
+          "n": 28,
+          "kind": "sload",
+          "depth": 3,
+          "fn": null,
+          "var": null,
+          "slot": "0x0",
+          "keys": [],
+          "step": null,
+          "line": 23,
+          "contract": "ReentrantWallet"
+        },
+        {
+          "n": 29,
+          "kind": "sstore",
+          "depth": 3,
+          "fn": null,
+          "var": null,
+          "slot": "0x0",
+          "keys": [],
+          "step": null,
+          "line": 23,
+          "contract": "ReentrantWallet",
+          "value": "0x1"
+        },
+        {
+          "n": 30,
+          "kind": "call",
+          "depth": 3,
+          "fn": null,
+          "op": "CALL",
+          "to": "vault",
+          "to_address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+          "to_contract": "Vault",
+          "to_fn": "fn:Vault.withdraw(uint256)",
+          "value": "0x0",
+          "line": 24,
+          "step": null,
+          "success": false
+        },
+        {
+          "n": 31,
+          "kind": "step",
+          "depth": 4,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 0,
+          "line": 33
+        },
+        {
+          "n": 32,
+          "kind": "step",
+          "depth": 4,
+          "fn": "mod:Vault.whenNotPaused",
+          "step": 1,
+          "line": 19
+        },
+        {
+          "n": 33,
+          "kind": "sload",
+          "depth": 4,
+          "fn": "mod:Vault.whenNotPaused",
+          "var": "var:Vault.paused",
+          "slot": "0x0",
+          "keys": [],
+          "step": 1,
+          "line": 19,
+          "contract": "Vault"
+        },
+        {
+          "n": 34,
+          "kind": "step",
+          "depth": 4,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 1,
+          "line": 34
+        },
+        {
+          "n": 35,
+          "kind": "sload",
+          "depth": 4,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "var": "var:Vault.balances",
+          "slot": "0xdf6ecb72ae7307ccaf6201dbfa558661fd87d72af3c5d26e1e608ba5b8c3efcb",
+          "keys": [
+            "0x000000000000000000000000057ef64e23666f000b34ae31332854acbd1c8544"
+          ],
+          "step": 1,
+          "line": 34,
+          "contract": "Vault"
+        },
+        {
+          "n": 36,
+          "kind": "revert",
+          "depth": 4,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "reason": "insufficient",
+          "line": 34,
+          "step": 1
+        },
+        {
+          "n": 37,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 6,
+          "line": 38
+        },
+        {
+          "n": 38,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 7,
+          "line": 39
+        },
+        {
+          "n": 39,
+          "kind": "log",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "event": "event:Vault.Withdrawn",
+          "name": "Withdrawn",
+          "topics": [
+            "0x7084f5476618d8e60b11ef0d7d3f06914655adb8793e28ff7f018d4c76d505d5",
+            "0x57ef64e23666f000b34ae31332854acbd1c8544"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+          "line": 39
+        },
+        {
+          "n": 40,
+          "kind": "step",
+          "depth": 2,
+          "fn": "fn:Vault.withdraw(uint256)",
+          "step": 0,
+          "line": 33
+        }
+      ],
+      "balances": {
+        "alice": "9989999938614184684075",
+        "vault": "10000000000000000000",
+        "wallet": "1000000000000000000"
+      }
+    }
+  ]
+}
