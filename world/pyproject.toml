@@ -1,0 +1,16 @@
+[project]
+name = "playops-world"
+version = "0.1.0"
+description = "Deterministic world layout generator for PlayOps code graphs"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+playops-world = "playops_world.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

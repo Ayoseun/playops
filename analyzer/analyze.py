@@ -105,6 +105,7 @@ def build(path, solc):
             if f.is_constructor_variables:
                 continue
             steps = analyze_function(f)
+            event_owner = {ev.name: ev.contract.name for ev in c.events}
             nodes.append({
                 "id": fid(f), "type": "function", "name": f.name, "signature": f.full_name, "contract": c.name,
                 "kind": "constructor" if f.is_constructor else "function",
@@ -116,7 +117,7 @@ def build(path, solc):
             })
             add_edge(cid, fid(f), "contains")
             for m in f.modifiers:
-                add_edge(fid(f), f"mod:{c.name}.{m.name}", "guarded_by")
+                add_edge(fid(f), f"mod:{m.contract_declarer.name}.{m.name}", "guarded_by")
             for s in steps:
                 for r in s["reads"]:
                     add_edge(fid(f), r, "reads", step=s["id"])
@@ -128,7 +129,7 @@ def build(path, solc):
                 for ec in s["external_calls"]:
                     add_edge(fid(f), f"ext:{ec['target']}", "external_call", step=s["id"], via=ec["kind"], function=ec["function"], sends_value=s["sends_value"])
                 for e in s["events"]:
-                    add_edge(fid(f), f"event:{c.name}.{e}", "emits", step=s["id"])
+                    add_edge(fid(f), f"event:{event_owner.get(e, c.name)}.{e}", "emits", step=s["id"])
 
     ext = sorted({e["to"] for e in edges if e["to"].startswith("ext:")})
     for x in ext:
