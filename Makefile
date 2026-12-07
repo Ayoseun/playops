@@ -10,6 +10,7 @@ test:
 	cd analyzer-engine && $(PY) -m pytest -q
 	cd world-engine && $(PY) -m pytest -q
 	cd execution-engine && $(PY) -m pytest -q
+	cd viewer && node --test tests/*.test.js
 
 # Run the whole pipeline on the example projects and write artifacts to build/
 demo:

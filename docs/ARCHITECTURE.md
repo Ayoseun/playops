@@ -20,7 +20,7 @@ researcher
 scenario.json + graph.json
       |  execution-engine/     compile, run on Anvil (real EVM), map opcodes to graph IDs
       v
-trace.json       (schema/execution-trace.v0.1)   -> replay and avatar actions (next)
+trace.json       (schema/execution-trace.v0.1)   -> viewer replay (built) -> avatar actions (next)
 ```
 
 ## Folders
@@ -43,7 +43,7 @@ trace.json       (schema/execution-trace.v0.1)   -> replay and avatar actions (n
 5. **Checked.** Schemas validate artifacts, and the layout verifies its own invariants (coverage, no overlaps, links never cross buildings).
 
 ## Not built yet
-- **Execution engine, remaining work:** the spike runs scripted scenarios on Anvil and maps storage reads/writes, calls, logs and reverts to graph IDs. Not yet: replay in the viewer, interactive calls from the avatar, snapshots/forking, delegatecall/proxy attribution tests, structs and dynamic types in call arguments, and mainnet forking.
+- **Execution engine, remaining work:** the spike runs scripted scenarios on Anvil and maps storage reads/writes, calls, logs and reverts to graph IDs, and the viewer replays them. Not yet: interactive calls from the avatar, snapshots/forking, delegatecall/proxy attribution tests, structs and dynamic types in call arguments, and mainnet forking.
 - **Avatar and actors** (Phase 5): movement, calling functions, wallets, and an execution timeline.
 - **Ingestion depth:** Foundry/Hardhat projects are detected and handed to Slither, but that path is untested here. Remapped dependencies, proxies, structs, enums and errors are not yet in the IR.
 - **Large-repo level of detail** in the viewer, and visual regression tests.

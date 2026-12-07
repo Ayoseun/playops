@@ -63,6 +63,7 @@ function buildWorld(wd){
  $('leg').innerHTML=Object.entries(by).map(([k])=>'<span><i style="background:#'+KC[k][0].toString(16).padStart(6,'0')+'"></i>'+KC[k][2]+'</span>').join('')+'<span><i style="background:#f59e0b;border-radius:2px"></i>Gate</span>';
  $('cap').textContent=wd.source.split('/').pop()+' · '+B.length+' buildings · '+wd.links.length+' connections · tap a building';
  const first=B.find(b=>b.archetype==='teller'||b.archetype==='storefront')||B[0];if(first)setActive(first.graph_id,false);
+ resetReplay();
 }
 // ---------- camera, selection, callout, info ----------
 const tween=(p,t)=>{tw={sp:camera.position.clone(),ep:V(...p),st:controls.target.clone(),et:V(...t),t:0}};controls.addEventListener('start',()=>{tw=null});

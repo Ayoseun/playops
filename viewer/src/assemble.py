@@ -43,17 +43,24 @@ car = re.search(r"function car\(col\)\{.*?\n(?=const cars=)", base, re.S).group(
 def slim(p):
     w = json.loads(Path(p).read_text())
     return {"source": w["source"], "bounds": w["bounds"], "trunk": w["trunk"], "avenues": w["avenues"],
-            "districts": [{"id": d["id"], "graph_id": d["graph_id"], "name": d["name"], "archetype": d["archetype"], "rect": d["rect"], "spine": d["spine"], "gate": [d["gate"]["x"], d["gate"]["z"]], "streets": d["streets"]} for d in w["districts"]],
-            "buildings": [{k: b[k] for k in ("graph_id", "archetype", "rect", "height", "door", "label", "attrs", "location")} for b in w["buildings"]],
+            "districts": [{"id": d["id"], "graph_id": d["graph_id"], "name": d["name"], "archetype": d["archetype"], "rect": d["rect"], "spine": d["spine"], "gate": [d["gate"]["x"], d["gate"]["z"]], "streets": d["streets"], "row": d["row"]} for d in w["districts"]],
+            "buildings": [{k: b[k] for k in ("graph_id", "district", "archetype", "rect", "height", "door", "label", "attrs", "location")} for b in w["buildings"]],
             "links": [{"kind": l["kind"], "from": l["from"], "to": l["to"], "provenance": l.get("provenance", "resolved"), "path": l["path"]} for l in w["links"]]}
 
 
 files = [Path(a) for a in sys.argv[1:]] or sorted((ROOT / "examples").glob("*/world.json"))
 worlds = {(f.resolve().parent.name if f.name == "world.json" else f.stem.replace(".world", "")).title(): slim(f) for f in files}
 data = "const WORLDS=" + json.dumps(worlds, separators=(",", ":")) + ";"
+KEEP = ("n", "kind", "depth", "fn", "step", "line", "var", "keys", "value", "event", "name", "to", "to_fn", "to_contract", "success", "reason", "op")
+traces = []
+for tp in sorted((ROOT / "examples" / "scenarios").glob("*/*.trace.json")):
+    t = json.loads(tp.read_text())
+    traces.append({"scenario": t["scenario"], "graph": t["graph"], "schema_version": t["schema_version"], "actors": t["actors"], "instances": t["instances"],
+                   "steps": [{**{k: s[k] for k in ("id", "do", "status", "gas_used", "balances")}, "events": [{k: e[k] for k in KEEP if k in e} for e in s["events"]]} for s in t["steps"]]})
+data += "\nconst TRACES=" + json.dumps(traces, separators=(",", ":")) + ";"
 out = "\n".join([head, ui, seg(54, 69), ren, seg(114, 153), seg(176, 198), L[258], rib, car, data,
-                 (SRC / "engine.js").read_text(), seg(389, 412), (SRC / "loop.js").read_text()])
+                 (SRC / "engine.js").read_text(), (SRC / "replay-core.js").read_text(), (SRC / "replay.js").read_text(), seg(389, 412), (SRC / "loop.js").read_text()])
 out = out.replace("buildWorld(WORLDS[Object.keys(WORLDS)[0]]);applyTier", "buildWorld(WORLDS[Object.keys(WORLDS)[0]]);window.__pw=1;applyTier")
 out = out.replace("</body>", '<script>setTimeout(function(){if(!window.__pw){var t=document.getElementById("err");if(t&&!t.textContent){t.textContent="The 3D engine did not start. It loads three.js from cdn.jsdelivr.net, so check that this network allows it, then reload.";t.style.display="block"}}},7000)</script>\n</body>')
 (ROOT / "viewer/index.html").write_text(out, encoding="utf-8")
-print(f"wrote viewer/index.html ({len(out)//1024} KB) with worlds: {', '.join(worlds)}")
+print(f"wrote viewer/index.html ({len(out)//1024} KB) with worlds: {', '.join(worlds)}; {len(traces)} traces")
